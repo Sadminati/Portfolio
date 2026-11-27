@@ -485,6 +485,8 @@
     var doneView = document.getElementById("composerDone");
     var doneNote = document.getElementById("composerDoneNote");
     var doneClose = document.getElementById("doneClose");
+    var doneCopy = document.getElementById("doneCopy");
+    var lastMessage = null;
 
     var boldBtn = toolbar.querySelector('[data-cmd="bold"]');
     var italicBtn = toolbar.querySelector('[data-cmd="italic"]');
@@ -553,8 +555,50 @@
 
     function setDoneNote(formatted) {
       doneNote.textContent = formatted
-        ? "Your mail window opened with this message ready. To keep the bold, italic, sizes and highlight, click into the message there, press Ctrl+A then Ctrl+V, and only then press Send."
-        : "Your mail window opened with this message ready. Press Send there — it comes straight to me, and a copy stays in your Sent folder.";
+        ? "Your mail window opened with this message ready. Click into it, press Ctrl+A then Ctrl+V to bring the formatting across, then send from there. If nothing opened, copy the message and mail it to the address below."
+        : "Your mail window opened with this message ready. Press Send there — it comes straight to me, and a copy stays in your Sent folder. If nothing opened, copy the message and mail it to the address below.";
+    }
+
+    /* the styled copy, so a paste keeps bold, italics, size and highlight */
+    function copyRich(html, plain) {
+      if (!navigator.clipboard || !window.ClipboardItem) return Promise.reject();
+      try {
+        return navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([plain], { type: "text/plain" })
+          })
+        ]);
+      } catch (err) {
+        return Promise.reject(err);
+      }
+    }
+
+    function copyPlain(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return Promise.reject();
+    }
+
+    /* if the clipboard API is refused, a selected textarea still copies */
+    function copyAncient(text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      document.body.appendChild(area);
+      area.select();
+
+      var copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (err) {
+        copied = false;
+      }
+      document.body.removeChild(area);
+      return copied;
     }
 
     function openDialog() {
@@ -587,6 +631,8 @@
       document.body.style.removeProperty("--scrollbar-w");
       form.reset();
       editor.innerHTML = "";
+      lastMessage = null;
+      doneCopy.textContent = "Copy message";
       showEmailError(false);
       showView("write");
       sync();
@@ -658,6 +704,31 @@
       dialog.close();
     });
 
+    doneCopy.addEventListener("click", function () {
+      if (!lastMessage) return;
+
+      var report = function (ok) {
+        doneCopy.textContent = ok ? "Copied" : "Press Ctrl+C";
+        window.setTimeout(function () {
+          doneCopy.textContent = "Copy message";
+        }, 2400);
+      };
+
+      copyRich(lastMessage.html, lastMessage.plain)
+        .then(function () {
+          report(true);
+        })
+        .catch(function () {
+          copyPlain(lastMessage.plain)
+            .then(function () {
+              report(true);
+            })
+            .catch(function () {
+              report(copyAncient(lastMessage.plain));
+            });
+        });
+    });
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -687,25 +758,11 @@
         editor.innerHTML +
         "</div>";
 
-      var canCopy = !!(navigator.clipboard && window.ClipboardItem);
-      setDoneNote(canCopy);
-
-      if (canCopy) {
-        try {
-          navigator.clipboard
-            .write([
-              new ClipboardItem({
-                "text/html": new Blob([html], { type: "text/html" }),
-                "text/plain": new Blob([plain], { type: "text/plain" })
-              })
-            ])
-            .catch(function () {
-              setDoneNote(false);
-            });
-        } catch (err) {
-          setDoneNote(false);
-        }
-      }
+      lastMessage = { html: html, plain: plain };
+      setDoneNote(true);
+      copyRich(html, plain).catch(function () {
+        setDoneNote(false);
+      });
 
       var url =
         GMAIL_COMPOSE +
@@ -716,7 +773,19 @@
         "&body=" +
         encodeURIComponent(plain);
 
-      window.open(url, "_blank", "noopener");
+      // opened without noopener so a blocked popup is detectable; the handle is
+      // severed immediately, which is what noopener would have done anyway
+      var tab = window.open(url, "_blank");
+      if (tab) {
+        try {
+          tab.opener = null;
+        } catch (err) {
+          /* cross-origin handle: already detached */
+        }
+      } else {
+        // blocked: go there in this tab rather than leave a button that did nothing
+        window.location.href = url;
+      }
       showView("done");
       doneClose.focus();
     });

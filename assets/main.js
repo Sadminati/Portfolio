@@ -320,6 +320,9 @@
       };
     });
 
+    // Contact has no nav link of its own; see the check in update()
+    var contactSection = document.getElementById("contact");
+
     var activePath = null;
     var queued = false;
 
@@ -346,10 +349,24 @@
       }
 
       items.forEach(function (item) {
-        item.link.classList.toggle("is-active", item === active);
+        if (item.link) item.link.classList.toggle("is-active", item === active);
       });
 
+      // a deep link is still scrolling into place: keep its path
+      if (pendingDeepLink) return;
+
       var path = pathForId(active.id);
+
+      // the contact card may end up filling the screen without a nav link;
+      // it only claims the URL when it sits in the upper part of the view
+      if (
+        contactSection &&
+        atBottom &&
+        contactSection.getBoundingClientRect().top <= window.innerHeight * 0.35
+      ) {
+        path = "/contact";
+      }
+
       if (path !== activePath) {
         activePath = path;
         if (normalisePath(window.location.pathname) !== path) {
@@ -375,14 +392,52 @@
     window.addEventListener("resize", request);
   }
 
+  /* ── small-screen section menu ──────────────────────────────────────── */
+
+  function setupNavToggle() {
+    var toggle = document.getElementById("navToggle");
+    var header = document.getElementById("siteHeader");
+    var nav = document.getElementById("siteNav");
+    if (!toggle || !header || !nav) return;
+
+    function setOpen(open) {
+      header.classList.toggle("is-nav-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(!header.classList.contains("is-nav-open"));
+    });
+
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!header.classList.contains("is-nav-open")) return;
+      if (header.contains(event.target)) return;
+      setOpen(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setOpen(false);
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 620) setOpen(false);
+    });
+  }
+
   /* ── boot ───────────────────────────────────────────────────────────── */
 
   function boot() {
     renderCertificates();
     setupReveal();
     setupHeader();
-    setupNavSync();
+    setupNavToggle();
+    // routing first: it claims the path before nav sync can rewrite it
     setupRouting();
+    setupNavSync();
 
     var year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());

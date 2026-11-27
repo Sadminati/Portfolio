@@ -13,7 +13,7 @@ assets/img/profile.png        your photo
 assets/img/profile.svg        fallback shown if the photo is ever missing
 assets/certs/                 certificate images + the two course teasers
 vercel.json                   rewrites /about, /hobbies, … to index.html
-404.html                      fallback for paths that don't exist
+404.html                      not-found page for paths that don't exist
 ```
 
 The whole page is one slow colour transition: black at the top, through brown
@@ -86,11 +86,18 @@ It is still one single page. `assets/main.js` intercepts the nav clicks, scrolls
 smoothly and updates the address bar with the History API; the same file also
 scrolls to the right section when a path is opened directly.
 
-On Vercel, `vercel.json` rewrites those six paths to `index.html`, so a direct
-visit or a refresh on `/about` just works. Any other path falls back to
-`404.html`, which sends the visitor to `/`. With the local
-`python -m http.server` preview there are no rewrites (that server has no 404 or
-rewrite support), so use the nav links there.
+On Vercel, `vercel.json` rewrites those paths to `index.html`, so a direct visit
+or a refresh on `/about` just works — `assets/main.js` scrolls to the section
+before the scroll watcher is allowed to touch the address bar. `trailingSlash`
+is off, so `/about/` is redirected to `/about` instead of 404ing.
+
+Any other address gets `404.html`, a small not-found page that links to every
+section. Below 620px the inline nav is replaced by a **Sections** button in the
+header that opens the same links as a panel (Escape, an outside click or
+choosing a link closes it).
+
+With the local `python -m http.server` preview there are no rewrites, so only `/`
+resolves there — use the nav links.
 
 ## Academic status
 

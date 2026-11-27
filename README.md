@@ -1,7 +1,8 @@
 # Mohammad Tahmeed Ryan — portfolio
 
 Static site. No build step, no dependencies, no framework. Just open `index.html`.
-Deployed by GitHub Pages from the repository root.
+Hosted on **Vercel** straight from the repository root; `vercel.json` teaches it
+the clean section URLs.
 
 ```
 index.html                    page structure and copy
@@ -10,9 +11,9 @@ assets/main.js                certificate rendering, scroll reveal, nav, header
 assets/certificates.js        ← the only file you edit to add certificates
 assets/img/profile.png        your photo
 assets/img/profile.svg        fallback shown if the photo is ever missing
-assets/certs/                 certificate PDFs + thumbnail images
-CNAME                         gravityking.info
-.github/workflows/deploy.yml  auto-deploy on push to main
+assets/certs/                 certificate images + the two course teasers
+vercel.json                   rewrites /about, /hobbies, … to index.html
+404.html                      fallback for paths that don't exist
 ```
 
 The whole page is one slow colour transition: black at the top, through brown
@@ -40,9 +41,8 @@ and red, into white for the contact section and footer. Text colours follow it
 }
 ```
 
-The site is published to GitHub Pages, which serves files — it has no server,
-so the live page itself cannot accept an upload. GitHub's web editor *is* the
-upload form; that is the direct route.
+The site is static — Vercel only serves files, so the live page cannot accept an
+upload. GitHub's web editor *is* the upload form; that is the direct route.
 
 ### Or from this folder
 
@@ -53,7 +53,21 @@ upload form; that is the direct route.
 
 If `image` is `null` the card draws a clean paper mock instead. A card links to
 `pdf` when there is one, otherwise to `image`; if both are `null` it is not
-clickable. Pages redeploys about a minute after a push.
+clickable. Vercel redeploys about 30 seconds after a push.
+
+## Upcoming certifications (teasers)
+
+Under the certificate grid, `index.html` has a `.teaser` block listing the two
+DeepLearning.AI courses in progress, each with its course link and a cropped
+screenshot in `assets/certs/teaser-*.webp`. To change one:
+
+- edit the course name in the `alt` text and the `<a href="…">` around the card;
+- edit the badge text (`In progress` / `Starting soon`) or the one-line
+  description in `.teaser-desc`;
+- replace the image file if the course card changes.
+
+When a course is finished, delete its teaser and add a normal certificate entry
+in `assets/certificates.js` instead.
 
 ## Navigation and URLs
 
@@ -72,11 +86,11 @@ It is still one single page. `assets/main.js` intercepts the nav clicks, scrolls
 smoothly and updates the address bar with the History API; the same file also
 scrolls to the right section when a path is opened directly.
 
-GitHub Pages cannot rewrite URLs, so a direct visit to `/about` is served
-`404.html`, which bounces to `/` and passes the path along — the address bar
-still ends up on `/about` and the page scrolls to About me. With the local
-`python -m http.server` preview, only `/` exists (that server has no 404 page),
-so use the nav links there.
+On Vercel, `vercel.json` rewrites those six paths to `index.html`, so a direct
+visit or a refresh on `/about` just works. Any other path falls back to
+`404.html`, which sends the visitor to `/`. With the local
+`python -m http.server` preview there are no rewrites (that server has no 404 or
+rewrite support), so use the nav links there.
 
 ## Academic status
 
@@ -85,7 +99,9 @@ The two qualification rows live in `index.html` under `id="academic"`.
 ## Contact
 
 The business address `tahmeedryan@gravityking.info` is used in the contact
-section, the About facts and the footer. There is no GitHub link on the page.
+section, the About facts and the footer. The **Email me** button opens Gmail
+compose with the address already filled in; the plain-text links stay
+`mailto:` so the address can still be copied. There is no GitHub link on the page.
 
 ## Local preview
 
@@ -95,30 +111,54 @@ python -m http.server 4173 --bind 127.0.0.1
 
 then open <http://127.0.0.1:4173>.
 
-## One-time GitHub Pages setup
+## Deploying (Vercel)
 
-1. Create an empty **public** repository on GitHub, e.g. `portfolio`.
-2. Push this folder to it.
-3. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. Wait for the *Deploy to GitHub Pages* run to finish (Actions tab, ~1 min).
-5. Repo → **Settings → Pages → Custom domain**: enter `gravityking.info`, save,
-   then tick **Enforce HTTPS** once the certificate is issued (can take an hour).
+1. Sign in at <https://vercel.com> with **GitHub** (Hobby plan, free).
+2. **Add New… → Project → Import** the `Portfolio` repository. If it isn't
+   listed, *Adjust GitHub App Permissions* and grant access to that one repo.
+3. Leave the configure screen untouched — Framework Preset **Other**, Root
+   Directory `./`, no build command, no environment variables. `vercel.json` is
+   picked up automatically.
+4. **Deploy**. You get `https://<project>.vercel.app` in well under a minute.
 
-### DNS at Hostinger (hPanel → Domains → DNS / Nameservers)
+Every later `git push` to `main` becomes a production deployment automatically;
+older deployments can be promoted again from **Deployments** as a rollback.
 
-Keep Hostinger's nameservers and add these records:
+## Custom domain (gravityking.info)
 
-| Type  | Name  | Value                            | TTL  |
-|-------|-------|----------------------------------|------|
-| A     | `@`   | `185.199.108.153`                | 3600 |
-| A     | `@`   | `185.199.109.153`                | 3600 |
-| A     | `@`   | `185.199.110.153`                | 3600 |
-| A     | `@`   | `185.199.111.153`                | 3600 |
-| CNAME | `www` | `<your-github-username>.github.io` | 3600 |
+1. Project → **Settings → Domains** → add `gravityking.info`, and accept
+   `www.gravityking.info` when Vercel offers the redirect.
+2. The domain row shows **Invalid Configuration** and the exact DNS records to
+   create — use those values, they are per-project.
+3. Hostinger → **Domains → gravityking.info → DNS Zone Editor**: delete the
+   parking `A`/`CNAME` records on `@` and `www`, then add:
 
-Delete any conflicting default `A`/`CNAME` record on `@` or `www` (Hostinger's
-parking page) first. Propagation is usually minutes, sometimes a few hours.
+| Type  | Name  | Value                                        | TTL  |
+|-------|-------|----------------------------------------------|------|
+| A     | `@`   | the A value shown in Vercel (often `76.76.21.21`)            | 3600 |
+| CNAME | `www` | the CNAME target shown in Vercel (often `cname.vercel-dns.com`) | 3600 |
 
-GitHub Pages serving from a **public** repository is free and stays up 24/7.
-After the first successful deploy, every `git push` to `main` republishes the
-site automatically.
+Keep Hostinger's nameservers and leave every `MX` / `TXT` record alone — those
+carry `tahmeedryan@gravityking.info` email. Remove any `AAAA` records on `@`.
+
+4. Back in Vercel the status becomes **Valid Configuration** and HTTPS is issued
+   automatically (minutes, occasionally an hour).
+5. Set `gravityking.info` as the **Primary Domain** so `www` redirects to it.
+
+Verify from a terminal:
+
+```bash
+nslookup gravityking.info 8.8.8.8
+nslookup www.gravityking.info 8.8.8.8
+```
+
+## Updating the live site
+
+```bash
+cd /e/portfolio
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Vercel builds and publishes the push on its own; nothing else to run.

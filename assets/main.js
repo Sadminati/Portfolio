@@ -9,7 +9,8 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Sections live at real-looking paths, e.g. /about instead of /#about.
-     GitHub Pages cannot rewrite URLs, so 404.html hands the path over here. */
+     Vercel rewrites them to index.html (vercel.json); 404.html hands over any
+     path the rewrites do not cover. */
   var STORE_KEY = "portfolio:route";
   var ROUTES = {
     "/": "top",
@@ -206,7 +207,7 @@
   }
 
   function setupRouting() {
-    // deep link that GitHub Pages answered with 404.html
+    // deep link that arrived through 404.html rather than a rewrite
     var stored = null;
     try {
       stored = window.sessionStorage.getItem(STORE_KEY);

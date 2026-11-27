@@ -1037,12 +1037,8 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
 .cert-grid .cert:nth-child(5) { transition-delay: 0.24s; }
 .cert-grid .cert:nth-child(6) { transition-delay: 0.30s; }
 
-.hero-copy .reveal:nth-child(1) { transition-delay: 0.02s; }
-.hero-copy .reveal:nth-child(2) { transition-delay: 0.08s; }
-.hero-copy .reveal:nth-child(3) { transition-delay: 0.16s; }
-.hero-copy .reveal:nth-child(4) { transition-delay: 0.24s; }
-.hero-copy .reveal:nth-child(5) { transition-delay: 0.30s; }
-.hero-portrait.reveal { transition-delay: 0.2s; transition-duration: 1.2s; }
+/* the hero is deliberately not a .reveal target: it is above the fold, so
+   waiting for script would paint a blank first screen */
 
 /* ── responsive ───────────────────────────────────────────────────────── */
 
@@ -1131,6 +1127,21 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
   .status-flag { grid-column: 2; justify-self: start; }
 
   .hero-actions .btn { flex: 1 1 auto; }
+
+  /* standalone address links: grow the touch area without moving the text */
+  .fact-link,
+  .contact-mail a,
+  .site-footer a {
+    position: relative;
+  }
+
+  .fact-link::after,
+  .contact-mail a::after,
+  .site-footer a::after {
+    content: "";
+    position: absolute;
+    inset: -13px -8px;
+  }
 
   .footer-inner { flex-direction: column; gap: 4px; }
 }

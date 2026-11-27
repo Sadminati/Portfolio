@@ -10,6 +10,7 @@ assets/styles.css             all styling (black → brown → red → white pal
 assets/main.js                certificate rendering, scroll reveal, nav, header
 assets/certificates.js        ← the only file you edit to add certificates
 assets/img/profile.png        your photo
+assets/img/og.jpg             1200×630 card shown when a link is shared
 assets/img/profile.svg        fallback shown if the photo is ever missing
 assets/certs/                 certificate images + the two course teasers
 vercel.json                   rewrites /about, /hobbies, … to index.html

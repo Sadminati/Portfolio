@@ -609,15 +609,113 @@ a.cert:hover .cert-thumb img { transform: scale(1.04); }
   border-radius: 100px;
 }
 
-.cert-more {
-  margin-top: 34px;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-  color: var(--accent);
+/* upcoming certifications — a small teaser, not a finished credential */
+.teaser {
+  margin-top: 42px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--chip);
 }
 
+.teaser-title {
+  font-size: 0.98rem;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.teaser-sub {
+  margin-top: 8px;
+  max-width: 62ch;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.teaser-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.teaser-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 250px);
+  align-items: stretch;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+
+a.teaser-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+
+a.teaser-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.teaser-banner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 84px;
+  object-fit: contain;
+  object-position: left center;
+  background: #000;
+}
+
+.teaser-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  padding: 16px 18px;
+  border-left: 1px solid var(--line);
+}
+
+.teaser-badge {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 100px;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  white-space: nowrap;
+}
+
+.teaser-desc {
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.teaser-link {
+  margin-top: 2px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.35s var(--ease);
+}
+
+a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
+
 .cert-note {
-  margin-top: 14px;
+  margin-top: 18px;
   font-size: 0.76rem;
   color: var(--muted);
   max-width: 60ch;
@@ -946,6 +1044,18 @@ a.cert:hover .cert-thumb img { transform: scale(1.04); }
   }
 
   .cert-grid { grid-template-columns: 1fr; }
+
+  .teaser-card { grid-template-columns: 1fr; }
+
+  .teaser-banner {
+    height: auto;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .teaser-body {
+    border-left: 0;
+    padding: 14px 16px 16px;
+  }
 
   .status-list li {
     grid-template-columns: 2.6rem minmax(0, 1fr);

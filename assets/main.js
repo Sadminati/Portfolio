@@ -431,6 +431,299 @@
     });
   }
 
+  /* ── message composer ───────────────────────────────────────────────── */
+
+  var MAIL_TO = "tahmeedryan@gravityking.info";
+  var MIN_WORDS = 15;
+  var GMAIL_COMPOSE = "https://mail.google.com/mail/?view=cm&fs=1";
+
+  function countWords(text) {
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    return clean ? clean.split(" ").length : 0;
+  }
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  /* A page cannot send mail as the visitor — that needs their password, and
+     no static site has it. So the finished message is handed to their own
+     mail client, which is the only way it truly leaves their address and is
+     filed under Sent along with everything else they write. */
+  function setupComposer() {
+    var openBtn = document.getElementById("composerOpen");
+    var dialog = document.getElementById("composerDialog");
+    if (!openBtn || !dialog) return;
+
+    // no <dialog> support: keep a working mail link rather than a dead button
+    if (typeof dialog.showModal !== "function") {
+      openBtn.addEventListener("click", function () {
+        window.open(
+          GMAIL_COMPOSE + "&to=" + encodeURIComponent(MAIL_TO),
+          "_blank",
+          "noopener"
+        );
+      });
+      return;
+    }
+
+    var form = document.getElementById("composerForm");
+    var email = document.getElementById("composerEmail");
+    var emailError = document.getElementById("composerEmailError");
+    var editor = document.getElementById("composerBody");
+    var toolbar = document.getElementById("composerToolbar");
+    var count = document.getElementById("composerCount");
+    var foot = document.getElementById("composerFoot");
+    var send = document.getElementById("composerSend");
+    var cancelBtn = document.getElementById("composerCancel");
+    var confirmView = document.getElementById("composerConfirm");
+    var confirmSure = document.getElementById("confirmSure");
+    var confirmReturn = document.getElementById("confirmReturn");
+    var doneView = document.getElementById("composerDone");
+    var doneNote = document.getElementById("composerDoneNote");
+    var doneClose = document.getElementById("doneClose");
+
+    var boldBtn = toolbar.querySelector('[data-cmd="bold"]');
+    var italicBtn = toolbar.querySelector('[data-cmd="italic"]');
+    var markBtn = toolbar.querySelector('[data-cmd="hiliteColor"]');
+
+    try {
+      // makes the commands emit inline styles, which survive a paste into mail
+      document.execCommand("styleWithCSS", false, true);
+    } catch (err) {
+      /* old engines keep the tag-based commands; both paste fine */
+    }
+
+    function words() {
+      return countWords(editor.textContent);
+    }
+
+    function showView(view) {
+      form.hidden = view !== "write";
+      confirmView.hidden = view !== "confirm";
+      doneView.hidden = view !== "done";
+    }
+
+    function sync() {
+      var n = words();
+      count.textContent = String(n);
+      foot.classList.toggle("is-ready", n >= MIN_WORDS);
+      send.disabled = n < MIN_WORDS;
+      editor.classList.toggle("is-empty", !editor.textContent.trim());
+    }
+
+    function emailOk() {
+      return email.value.trim() !== "" && email.checkValidity();
+    }
+
+    function showEmailError(show) {
+      var bad = show && !emailOk();
+      emailError.hidden = !bad;
+      email.setAttribute("aria-invalid", bad ? "true" : "false");
+    }
+
+    function insideEditor() {
+      var sel = window.getSelection();
+      return !!(sel && sel.anchorNode && editor.contains(sel.anchorNode));
+    }
+
+    function markToolbar() {
+      var inside = insideEditor();
+
+      function active(cmd) {
+        if (!inside) return false;
+        try {
+          return document.queryCommandState(cmd);
+        } catch (err) {
+          return false;
+        }
+      }
+
+      [[boldBtn, "bold"], [italicBtn, "italic"], [markBtn, "hiliteColor"]].forEach(
+        function (pair) {
+          var on = !!active(pair[1]);
+          pair[0].classList.toggle("is-on", on);
+          pair[0].setAttribute("aria-pressed", on ? "true" : "false");
+        }
+      );
+    }
+
+    function setDoneNote(formatted) {
+      doneNote.textContent = formatted
+        ? "Your mail window opened with this message ready. To keep the bold, italic, sizes and highlight, click into the message there, press Ctrl+A then Ctrl+V, and only then press Send."
+        : "Your mail window opened with this message ready. Press Send there — it comes straight to me, and a copy stays in your Sent folder.";
+    }
+
+    function openDialog() {
+      if (dialog.open) return;
+      dialog.showModal();
+      document.body.style.setProperty(
+        "--scrollbar-w",
+        Math.max(0, window.innerWidth - document.documentElement.clientWidth) + "px"
+      );
+      document.body.classList.add("is-composing");
+      showView("write");
+      sync();
+      if (window.innerWidth > 620) email.focus();
+    }
+
+    function requestCancel() {
+      // nothing worth confirming: just get out of the way
+      if (words() === 0 && email.value.trim() === "") {
+        dialog.close();
+        return;
+      }
+      showView("confirm");
+      confirmReturn.focus();
+    }
+
+    openBtn.addEventListener("click", openDialog);
+
+    dialog.addEventListener("close", function () {
+      document.body.classList.remove("is-composing");
+      document.body.style.removeProperty("--scrollbar-w");
+      form.reset();
+      editor.innerHTML = "";
+      showEmailError(false);
+      showView("write");
+      sync();
+      markToolbar();
+    });
+
+    dialog.addEventListener("cancel", function (event) {
+      event.preventDefault();
+      if (!doneView.hidden) {
+        dialog.close();
+        return;
+      }
+      if (!confirmView.hidden) {
+        showView("write");
+        return;
+      }
+      requestCancel();
+    });
+
+    email.addEventListener("input", function () {
+      showEmailError(false);
+    });
+
+    editor.addEventListener("input", sync);
+
+    document.addEventListener("selectionchange", function () {
+      if (!dialog.open || form.hidden) return;
+      markToolbar();
+    });
+
+    /* keep the caret while a toolbar button is pressed */
+    toolbar.addEventListener("mousedown", function (event) {
+      if (event.target.closest("button")) event.preventDefault();
+    });
+
+    toolbar.addEventListener("click", function (event) {
+      var btn = event.target.closest("button");
+      if (!btn) return;
+
+      var cmd = btn.getAttribute("data-cmd");
+      var size = btn.getAttribute("data-size");
+
+      if (!insideEditor()) editor.focus();
+
+      try {
+        if (cmd) document.execCommand(cmd, false, btn.getAttribute("data-color") || null);
+        if (size) document.execCommand("fontSize", false, size);
+      } catch (err) {
+        /* an engine that refuses the command simply leaves the text alone */
+      }
+
+      editor.focus();
+      sync();
+      markToolbar();
+    });
+
+    cancelBtn.addEventListener("click", requestCancel);
+
+    confirmReturn.addEventListener("click", function () {
+      showView("write");
+      (words() ? editor : email).focus();
+    });
+
+    confirmSure.addEventListener("click", function () {
+      dialog.close();
+    });
+
+    doneClose.addEventListener("click", function () {
+      dialog.close();
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (words() < MIN_WORDS) {
+        sync();
+        return;
+      }
+
+      if (!emailOk()) {
+        showEmailError(true);
+        email.focus();
+        return;
+      }
+      showEmailError(false);
+
+      var from = email.value.trim();
+      var text = (editor.innerText || editor.textContent || "")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+
+      var plain = "From: " + from + "\n\n" + text;
+      var html =
+        '<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;">' +
+        '<p style="margin:0 0 16px;font-size:13px;color:#666666;">From: ' +
+        escapeHtml(from) +
+        "</p>" +
+        editor.innerHTML +
+        "</div>";
+
+      var canCopy = !!(navigator.clipboard && window.ClipboardItem);
+      setDoneNote(canCopy);
+
+      if (canCopy) {
+        try {
+          navigator.clipboard
+            .write([
+              new ClipboardItem({
+                "text/html": new Blob([html], { type: "text/html" }),
+                "text/plain": new Blob([plain], { type: "text/plain" })
+              })
+            ])
+            .catch(function () {
+              setDoneNote(false);
+            });
+        } catch (err) {
+          setDoneNote(false);
+        }
+      }
+
+      var url =
+        GMAIL_COMPOSE +
+        "&to=" +
+        encodeURIComponent(MAIL_TO) +
+        "&su=" +
+        encodeURIComponent("Portfolio message from " + from) +
+        "&body=" +
+        encodeURIComponent(plain);
+
+      window.open(url, "_blank", "noopener");
+      showView("done");
+      doneClose.focus();
+    });
+
+    sync();
+  }
+
   /* ── boot ───────────────────────────────────────────────────────────── */
 
   function boot() {
@@ -438,6 +731,7 @@
     setupReveal();
     setupHeader();
     setupNavToggle();
+    setupComposer();
     // routing first: it claims the path before nav sync can rewrite it
     setupRouting();
     setupNavSync();

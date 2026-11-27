@@ -316,17 +316,118 @@
           I'm open to internships, junior roles and any project where I can learn something real.
         </p>
         <div class="hero-actions">
-          <a
-            class="btn btn-primary"
-            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tahmeedryan@gravityking.info"
-            target="_blank"
-            rel="noopener noreferrer">Email me</a>
+          <button class="btn btn-primary" type="button" id="composerOpen" aria-haspopup="dialog">Email me</button>
         </div>
         <p class="contact-mail">
           <a href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a>
         </p>
       </div>
     </div>
+
+    <!-- the composer is summoned from "Email me"; a modal dialog keeps it
+         in the top layer, so the page behind it never scrolls -->
+    <dialog class="composer-dialog" id="composerDialog" aria-labelledby="composerTitle">
+      <div class="composer-shell">
+
+        <form class="composer" id="composerForm" novalidate>
+          <div class="composer-head">
+            <p class="eyebrow">Message</p>
+            <h2 id="composerTitle">Write to Tahmeed.</h2>
+            <p class="composer-lede">
+              Written here, sent from your own mailbox — so it reaches me and stays in your Sent folder.
+            </p>
+            <p class="composer-note" id="composerFormatNote">
+              Formatting does not travel with the mail link. Bold, italics, size and highlight are
+              copied to your clipboard, so after the message opens in your mail app, select it and
+              paste (Ctrl+A, then Ctrl+V) before you press Send — otherwise I receive the plain text.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="composerEmail">
+              Your email <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field-input"
+              id="composerEmail"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              spellcheck="false"
+              placeholder="you@example.com"
+              aria-describedby="composerEmailError"
+              required />
+            <p class="field-error" id="composerEmailError" role="alert" hidden>
+              That address looks incomplete — please check it.
+            </p>
+          </div>
+
+          <div class="field">
+            <p class="field-label" id="composerBodyLabel">
+              Message <span class="req" aria-hidden="true">*</span>
+            </p>
+
+            <div class="editor">
+              <div
+                class="editor-toolbar"
+                id="composerToolbar"
+                role="toolbar"
+                aria-label="Text formatting"
+                aria-controls="composerBody">
+                <button class="tool tool-strong" type="button" data-cmd="bold" aria-label="Bold" aria-pressed="false" title="Bold">B</button>
+                <button class="tool tool-em" type="button" data-cmd="italic" aria-label="Italic" aria-pressed="false" title="Italic">I</button>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <button class="tool" type="button" data-size="2" aria-label="Smaller text" title="Smaller text">A−</button>
+                <button class="tool" type="button" data-size="3" aria-label="Normal text" title="Normal text">A</button>
+                <button class="tool" type="button" data-size="5" aria-label="Larger text" title="Larger text">A+</button>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <button class="tool tool-mark" type="button" data-cmd="hiliteColor" data-color="#ffe08a" aria-label="Highlight" aria-pressed="false" title="Highlight">Highlight</button>
+              </div>
+
+              <div
+                class="editor-body"
+                id="composerBody"
+                contenteditable="true"
+                role="textbox"
+                aria-multiline="true"
+                aria-labelledby="composerBodyLabel"
+                data-placeholder="What would you like to say?"></div>
+            </div>
+
+            <p class="field-foot" id="composerFoot">
+              <span><span id="composerCount">0</span> of 15 words</span>
+              <span>15 words minimum to send</span>
+            </p>
+          </div>
+
+          <div class="composer-actions">
+            <button class="cbtn cbtn-cancel" type="button" id="composerCancel">Cancel</button>
+            <button class="cbtn cbtn-send" type="submit" id="composerSend" disabled>Send</button>
+          </div>
+        </form>
+
+        <div class="composer-confirm" id="composerConfirm" hidden>
+          <p class="eyebrow">Discard</p>
+          <h3>Delete this message?</h3>
+          <p class="composer-lede">Whatever you have written will be lost. This cannot be undone.</p>
+          <div class="composer-actions">
+            <button class="cbtn cbtn-return" type="button" id="confirmReturn">Return</button>
+            <button class="cbtn cbtn-sure" type="button" id="confirmSure">I am sure</button>
+          </div>
+        </div>
+
+        <div class="composer-done" id="composerDone" hidden>
+          <p class="eyebrow">Ready to send</p>
+          <h3>Your message is written.</h3>
+          <p class="composer-lede" id="composerDoneNote"></p>
+          <div class="composer-actions">
+            <button class="cbtn cbtn-return" type="button" id="doneClose">Close</button>
+          </div>
+        </div>
+
+      </div>
+    </dialog>
   </section>
 
 </main>

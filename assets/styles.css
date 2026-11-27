@@ -380,9 +380,11 @@ p { margin: 0; }
   padding-inline: 24px;
   border-radius: 100px;
   border: 1px solid transparent;
+  font-family: inherit;
   font-size: 0.86rem;
   font-weight: 500;
   letter-spacing: 0.01em;
+  cursor: pointer;
   transition: background 0.3s var(--ease), color 0.3s var(--ease),
               border-color 0.3s var(--ease), transform 0.3s var(--ease),
               box-shadow 0.3s var(--ease);
@@ -988,6 +990,288 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
   border-color: var(--ink);
 }
 
+/* ── message composer ─────────────────────────────────────────────────── */
+
+/* the dialog sits in the top layer; the page behind it stops scrolling,
+   and the scrollbar width is handed back so nothing jumps sideways */
+body.is-composing {
+  overflow: hidden;
+  padding-right: var(--scrollbar-w, 0px);
+}
+
+.composer-dialog {
+  width: min(620px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(90dvh, 780px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 50px 110px -50px rgba(10, 6, 4, 0.8);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.composer-dialog::backdrop {
+  background: rgba(10, 6, 4, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.composer-dialog[open] {
+  animation: composer-in 0.4s var(--ease) both;
+}
+
+@keyframes composer-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* the views are grids, so [hidden] needs to win outright */
+.composer-dialog [hidden] { display: none !important; }
+
+.composer,
+.composer-confirm,
+.composer-done {
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 4.4vw, 34px);
+}
+
+.composer h2 {
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  max-width: 22ch;
+}
+
+.composer-confirm h3,
+.composer-done h3 { font-size: 1.4rem; }
+
+.composer .eyebrow,
+.composer-confirm .eyebrow,
+.composer-done .eyebrow { margin-bottom: 12px; }
+
+.composer-lede {
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* said up front, before anyone spends effort on formatting: the mail link
+   carries plain text, so the styled copy is handed over by clipboard */
+.composer-note {
+  margin-top: 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line-strong);
+  font-size: 0.79rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* fields */
+
+.field { display: grid; gap: 8px; }
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.req {
+  color: #b2122b;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.field-input {
+  width: 100%;
+  height: 48px;
+  padding-inline: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.field-input::placeholder { color: var(--muted); }
+
+.field-input:focus {
+  outline: none;
+  border-color: #1a56ff;
+  box-shadow: 0 0 0 3px rgba(26, 86, 255, 0.16);
+}
+
+.field-input[aria-invalid="true"] {
+  border-color: #b2122b;
+  box-shadow: 0 0 0 3px rgba(178, 18, 43, 0.12);
+}
+
+.field-error {
+  font-size: 0.76rem;
+  color: #b2122b;
+}
+
+.field-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+.field-foot.is-ready { color: #1a56ff; }
+
+/* the writing area */
+
+.editor {
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.editor:focus-within {
+  border-color: #1a56ff;
+  box-shadow: 0 0 0 3px rgba(26, 86, 255, 0.14);
+}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+  background: #faf8f4;
+}
+
+.tool {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.76rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.tool:hover {
+  background: rgba(23, 20, 16, 0.06);
+  color: var(--ink);
+}
+
+.tool.is-on {
+  border-color: rgba(26, 86, 255, 0.28);
+  background: rgba(26, 86, 255, 0.1);
+  color: #1a56ff;
+}
+
+.tool-strong {
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.tool-em {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+}
+
+.tool-mark { letter-spacing: 0.02em; }
+
+.tool-sep {
+  width: 1px;
+  height: 18px;
+  margin-inline: 3px;
+  background: var(--line);
+}
+
+.editor-body {
+  min-height: 158px;
+  max-height: 36dvh;
+  overflow: auto;
+  padding: 12px 14px;
+  outline: none;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.editor-body.is-empty::before {
+  content: attr(data-placeholder);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* buttons */
+
+.cbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding-inline: 22px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.28s var(--ease), color 0.28s var(--ease),
+              border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.cbtn-cancel { background: #6f6a63; }
+.cbtn-cancel:hover { background: #b2122b; }
+
+.cbtn-send {
+  background: #cfcac2;
+  cursor: not-allowed;
+}
+
+.cbtn-send:not(:disabled) {
+  background: #1a56ff;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -16px rgba(26, 86, 255, 0.9);
+}
+
+.cbtn-send:not(:disabled):hover { background: #0f43d6; }
+
+.cbtn-sure { background: #17864a; }
+.cbtn-sure:hover { background: #0f6d3a; }
+
+.cbtn-return { background: #8d8880; }
+.cbtn-return:hover { background: #1a56ff; }
+
+.composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 2px;
+}
+
 /* ── footer ───────────────────────────────────────────────────────────── */
 
 .site-footer {
@@ -1144,6 +1428,21 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
   }
 
   .footer-inner { flex-direction: column; gap: 4px; }
+
+  .composer-dialog {
+    width: calc(100vw - 20px);
+    max-height: 92dvh;
+  }
+
+  .editor-body {
+    min-height: 132px;
+    max-height: 30dvh;
+  }
+}
+
+@media (max-width: 520px) {
+  .composer-actions { flex-direction: column-reverse; }
+  .composer-actions .cbtn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -27,6 +27,8 @@
   var onScrollSettled = null;
   // a deep link still needs to be positioned once the page has fully settled
   var pendingDeepLink = null;
+  // the section a visitor asked for by link; it wins over "whatever is last"
+  var requestedId = null;
 
   /* ── paths ──────────────────────────────────────────────────────────── */
 
@@ -193,6 +195,7 @@
     var id = idFromPath(href);
     if (!id) return;
 
+    requestedId = id;
     event.preventDefault();
 
     var path = pathForId(id);
@@ -227,6 +230,7 @@
         }
       }
       if (startId !== "top") {
+        requestedId = startId;
         pendingDeepLink = startId;
         // next frame for the first attempt, then again on load, because
         // fonts and images can still change the section offsets
@@ -320,9 +324,6 @@
       };
     });
 
-    // Contact has no nav link of its own; see the check in update()
-    var contactSection = document.getElementById("contact");
-
     var activePath = null;
     var queued = false;
 
@@ -343,8 +344,18 @@
       });
 
       if (atBottom) {
-        for (var i = items.length - 1; i >= 0; i--) {
-          if (items[i].section) { active = items[i]; break; }
+        // the last section cannot always be scrolled to the top, so at the
+        // bottom a requested section beats the one that happens to be last
+        var wanted = null;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].id === requestedId) wanted = items[i];
+        }
+        if (wanted && wanted.section) {
+          active = wanted;
+        } else {
+          for (var j = items.length - 1; j >= 0; j--) {
+            if (items[j].section) { active = items[j]; break; }
+          }
         }
       }
 
@@ -356,16 +367,6 @@
       if (pendingDeepLink) return;
 
       var path = pathForId(active.id);
-
-      // the contact card may end up filling the screen without a nav link;
-      // it only claims the URL when it sits in the upper part of the view
-      if (
-        contactSection &&
-        atBottom &&
-        contactSection.getBoundingClientRect().top <= window.innerHeight * 0.35
-      ) {
-        path = "/contact";
-      }
 
       if (path !== activePath) {
         activePath = path;
@@ -382,6 +383,8 @@
     onScrollSettled = update;
 
     var request = function () {
+      // a scroll we did not start hands control back to the scroll position
+      if (Date.now() > scrollLockUntil) requestedId = null;
       if (queued) return;
       queued = true;
       window.requestAnimationFrame(update);

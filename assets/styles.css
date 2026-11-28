@@ -20,10 +20,10 @@
 
 .theme-dark {
   color: var(--ink);
-  --ink: #f4efe7;
-  --ink-soft: rgba(244, 239, 231, 0.78);
-  --muted: rgba(244, 239, 231, 0.46);
-  --line: rgba(255, 255, 255, 0.1);
+  --ink: #f6f1e9;
+  --ink-soft: rgba(246, 241, 233, 0.82);
+  --muted: rgba(246, 241, 233, 0.56);
+  --line: rgba(255, 255, 255, 0.14);
   --line-strong: rgba(255, 255, 255, 0.24);
   --accent: #cfab84;
   --accent-soft: rgba(207, 171, 132, 0.12);
@@ -134,9 +134,11 @@ p { margin: 0; }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  /* a film dissolve: the old scene drifts out, the new one arrives a
+     beat later instead of cutting straight onto it */
   transition:
-    opacity 0.6s var(--ease),
-    visibility 0s linear 0.6s;
+    opacity 0.7s var(--ease),
+    visibility 0s linear 0.7s;
 }
 
 .js .scene.is-active {
@@ -144,7 +146,7 @@ p { margin: 0; }
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.7s var(--ease), visibility 0s;
+  transition: opacity 0.95s var(--ease) 0.16s, visibility 0s;
 }
 
 .js .scene.is-leaving { z-index: 1; opacity: 0; }
@@ -170,7 +172,7 @@ p { margin: 0; }
 }
 
 .photo-desk {
-  filter: brightness(0.82) saturate(0.92) contrast(1.04);
+  filter: brightness(1.06) saturate(1.02) contrast(1.02);
 }
 
 .scrim {
@@ -180,32 +182,32 @@ p { margin: 0; }
 
 .scrim--hero {
   background:
-    linear-gradient(100deg, rgba(4, 4, 6, 0.95) 0%, rgba(4, 4, 6, 0.9) 30%, rgba(4, 4, 6, 0.45) 60%, rgba(4, 4, 6, 0.3) 100%),
-    linear-gradient(180deg, rgba(4, 4, 6, 0.72) 0%, rgba(4, 4, 6, 0.08) 32%, rgba(4, 4, 6, 0.8) 100%);
+    linear-gradient(100deg, rgba(4, 4, 6, 0.9) 0%, rgba(4, 4, 6, 0.8) 30%, rgba(4, 4, 6, 0.3) 62%, rgba(4, 4, 6, 0.12) 100%),
+    linear-gradient(180deg, rgba(4, 4, 6, 0.5) 0%, rgba(4, 4, 6, 0.02) 34%, rgba(4, 4, 6, 0.55) 100%);
 }
 
 .scrim--left {
   background:
-    linear-gradient(90deg, rgba(5, 4, 4, 0.95) 0%, rgba(5, 4, 4, 0.9) 38%, rgba(5, 4, 4, 0.52) 68%, rgba(5, 4, 4, 0.5) 100%),
-    linear-gradient(180deg, rgba(5, 4, 4, 0.75) 0%, rgba(5, 4, 4, 0.2) 40%, rgba(5, 4, 4, 0.8) 100%);
+    linear-gradient(90deg, rgba(5, 4, 4, 0.9) 0%, rgba(5, 4, 4, 0.84) 34%, rgba(5, 4, 4, 0.36) 68%, rgba(5, 4, 4, 0.24) 100%),
+    linear-gradient(180deg, rgba(5, 4, 4, 0.5) 0%, rgba(5, 4, 4, 0) 42%, rgba(5, 4, 4, 0.55) 100%);
 }
 
 .scrim--flat {
   background:
-    linear-gradient(180deg, rgba(5, 4, 4, 0.94) 0%, rgba(5, 4, 4, 0.8) 34%, rgba(5, 4, 4, 0.9) 100%),
-    radial-gradient(70% 60% at 50% 40%, rgba(5, 4, 4, 0.35), rgba(5, 4, 4, 0.8));
+    linear-gradient(180deg, rgba(5, 4, 4, 0.88) 0%, rgba(5, 4, 4, 0.62) 32%, rgba(5, 4, 4, 0.84) 100%),
+    radial-gradient(70% 60% at 50% 40%, rgba(5, 4, 4, 0.18), rgba(5, 4, 4, 0.6));
 }
 
 .scrim--cool {
   background:
-    linear-gradient(90deg, rgba(4, 5, 7, 0.96) 0%, rgba(4, 5, 7, 0.9) 38%, rgba(4, 5, 7, 0.5) 70%, rgba(4, 5, 7, 0.55) 100%),
-    linear-gradient(180deg, rgba(4, 5, 7, 0.7) 0%, rgba(4, 5, 7, 0.12) 38%, rgba(4, 5, 7, 0.78) 100%);
+    linear-gradient(90deg, rgba(4, 5, 7, 0.92) 0%, rgba(4, 5, 7, 0.84) 34%, rgba(4, 5, 7, 0.34) 70%, rgba(4, 5, 7, 0.26) 100%),
+    linear-gradient(180deg, rgba(4, 5, 7, 0.46) 0%, rgba(4, 5, 7, 0) 40%, rgba(4, 5, 7, 0.5) 100%);
 }
 
 .scrim--warm {
   background:
-    linear-gradient(90deg, rgba(6, 4, 3, 0.96) 0%, rgba(6, 4, 3, 0.88) 36%, rgba(6, 4, 3, 0.4) 70%, rgba(6, 4, 3, 0.46) 100%),
-    linear-gradient(180deg, rgba(6, 4, 3, 0.7) 0%, rgba(6, 4, 3, 0.1) 40%, rgba(6, 4, 3, 0.8) 100%);
+    linear-gradient(90deg, rgba(6, 4, 3, 0.92) 0%, rgba(6, 4, 3, 0.82) 34%, rgba(6, 4, 3, 0.28) 70%, rgba(6, 4, 3, 0.2) 100%),
+    linear-gradient(180deg, rgba(6, 4, 3, 0.46) 0%, rgba(6, 4, 3, 0) 42%, rgba(6, 4, 3, 0.5) 100%);
 }
 
 /* the film grain keeps the photographs and the type on the same surface */
@@ -463,8 +465,8 @@ p { margin: 0; }
   width: 100%;
   height: 62%;
   object-position: 50% 74%;
-  opacity: 0.62;
-  filter: brightness(0.5) saturate(0.72) contrast(1.08);
+  opacity: 0.7;
+  filter: brightness(0.72) saturate(0.82) contrast(1.06);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 24%, #000 66%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 24%, #000 66%);
 }
@@ -526,10 +528,10 @@ p { margin: 0; }
 .credit {
   margin-top: clamp(30px, 7vh, 68px);
   max-width: 62ch;
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   line-height: 1.7;
   letter-spacing: 0.015em;
-  color: rgba(244, 239, 231, 0.34);
+  color: rgba(246, 241, 233, 0.5);
 }
 
 .credit a {
@@ -1197,7 +1199,7 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
   margin-top: 20px;
   font-size: 0.7rem;
   line-height: 1.7;
-  color: rgba(244, 239, 231, 0.38);
+  color: rgba(246, 241, 233, 0.54);
   max-width: 62ch;
 }
 
@@ -1225,7 +1227,7 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
 
 /* ── ACADEMIC ─────────────────────────────────────────────────────────── */
 
-.scene--academic .photo-desk { filter: brightness(0.92) saturate(0.95) contrast(1.05); }
+.scene--academic .photo-desk { filter: brightness(1.12) saturate(1.02) contrast(1.02); }
 
 .status-block {
   max-width: 34rem;
@@ -1690,7 +1692,7 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.68rem;
   letter-spacing: 0.04em;
-  color: rgba(244, 239, 231, 0.36);
+  color: rgba(246, 241, 233, 0.5);
 }
 
 .site-footer a {

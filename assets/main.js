@@ -403,7 +403,7 @@
     scene.classList.add("q-open", "q-typing");
 
     var i = 0;
-    var step = window.innerWidth < 620 ? 24 : 34;
+    var step = window.innerWidth < 620 ? 40 : 55;
 
     // the window settles first, then the address types itself
     later(function () {
@@ -416,20 +416,21 @@
         qualTyping = null;
         scene.classList.remove("q-typing");
 
-        later(function () { scene.classList.add("q-zoomed"); }, 260);
+        // a beat to read the finished address, then the camera move
+        later(function () { scene.classList.add("q-zoomed"); }, 520);
         later(function () {
           scene.classList.remove("q-zoomed");
           scene.classList.add("q-closing");
-        }, 900);
-        later(function () { scene.classList.add("q-placed"); }, 1480);
-        later(qualFinish, 2000);
+        }, 1450);
+        later(function () { scene.classList.add("q-placed"); }, 2200);
+        later(qualFinish, 2750);
       }, step);
-    }, 260);
+    }, 600);
 
     // a sequence that stalls must never keep the papers off the screen
     later(function () {
       if (!scene.classList.contains("q-placed")) skipQual();
-    }, 6500);
+    }, 8000);
   }
 
   /* ── routing ────────────────────────────────────────────────────────── */

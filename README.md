@@ -6,28 +6,42 @@ the clean section URLs.
 
 ```
 index.html                    every scene: the copy and the set-dressing
-assets/styles.css             all styling (space, desks, paper, device art)
-assets/main.js                scene router, eclipse, laptop sequence, letter
+assets/styles.css             all styling (photography, surfaces, paper)
+assets/main.js                scene router, intro, url sequence, letter
 assets/certificates.js        ← the only file you edit to add certificates
-assets/img/profile.png        your photo
+assets/img/hero-eclipse.jpg   real photograph: the 2024 total solar eclipse
+assets/img/hero-earth.jpg     real photograph: Earth's limb from the ISS
+assets/img/scene-*.jpg        the desk photographs behind the other scenes
 assets/img/og.jpg             1200×630 card shown when a link is shared
-assets/img/profile.svg        fallback shown if the photo is ever missing
 assets/certs/                 certificate images + the course teaser
 vercel.json                   rewrites /about, /skills, … to index.html
 404.html                      not-found page for paths that don't exist
 ```
 
-Every section is its own full-screen **scene** with its own background: space
-with an eclipse for the homepage, a desk with a laptop for About me, the laptop
-typing its own address before the certificates are laid out for Qualifications,
-a tablet and a pen resting on a maths notebook for Academic, and a lamp-lit desk
-with a blank page and a quill for Contact. `assets/main.js` crossfades between
+`assets/img/profile.png` and `profile.svg` are still in the folder but are no
+longer used anywhere — the portrait was removed from the homepage for now.
+
+## Imagery and credit
+
+The homepage is a real composite: the **total solar eclipse of 8 April 2024**
+by [Brucewaters](https://commons.wikimedia.org/wiki/File:2024_Total_Solar_Eclipse_Corona.jpg)
+(CC BY 4.0) and **Earth's limb from the ISS** by the NASA Expedition 20 crew /
+NASA Earth Observatory
+([public domain](https://commons.wikimedia.org/wiki/File:ISS-20_Thunderstorms_on_the_Brazilian_Horizon.jpg)).
+Both are credited in a line under the homepage actions, as the CC BY licence
+requires. The four desk photographs in `assets/img/scene-*.jpg` are generated
+stills used as scene backdrops.
+
+Every section is its own full-screen **scene** built on a photograph: the
+homepage sits on the eclipse and the Earth's limb, About me opens a window over
+a laptop on a dark desk, Qualifications types its own address before the
+certificates are laid out on the desk, Academic reads on a tablet photograph,
+and Contact is a lamp-lit page and quill. `assets/main.js` crossfades between
 them; only one scene is ever on screen, and each scene scrolls on its own.
 
-The type was chosen to read like a person wrote the page: **Fraunces** for
-headings, **Karla** for body copy and **Caveat** for the hand-written notes,
-all from Google Fonts. The stacks fall back to Georgia / Segoe UI / a script
-face if the fonts cannot be fetched.
+The type is humanist on purpose: **Fraunces** for headings and **Karla** for
+body copy, both from Google Fonts. The stacks fall back to Georgia / Segoe UI
+if the fonts cannot be fetched.
 
 ## Adding a certificate
 

@@ -137,10 +137,6 @@
       );
     }
 
-    var tape = el("span", "paper-tape");
-    tape.setAttribute("aria-hidden", "true");
-    card.appendChild(tape);
-
     card.appendChild(buildThumb(cert));
 
     var body = el("div", "cert-body");
@@ -325,9 +321,9 @@
 
     home.classList.remove("is-lit");
     homePlayed = true;
-    window.setTimeout(function () { home.classList.add("is-lit"); }, 2350);
+    window.setTimeout(function () { home.classList.add("is-lit"); }, 1250);
     // if anything above ever throws, the homepage still arrives
-    window.setTimeout(function () { home.classList.add("is-lit"); }, 4200);
+    window.setTimeout(function () { home.classList.add("is-lit"); }, 3600);
   }
 
   /* ── qualifications: type the address, close, lay the papers down ───── */
@@ -361,6 +357,7 @@
     var body = sceneBody(scene);
     var papers = document.getElementById("papers");
     if (!body || !papers || reduceMotion) return;
+    if (window.innerWidth < 900) return; // stacked layout: the reader scrolls
     if (body.scrollHeight <= body.clientHeight + 40) return;
     window.setTimeout(function () {
       if (!scene.classList.contains("is-active")) return;
@@ -408,7 +405,7 @@
     var i = 0;
     var step = window.innerWidth < 620 ? 24 : 34;
 
-    // let the lid come up first, then type as if by a hand you cannot see
+    // the window settles first, then the address types itself
     later(function () {
       qualTyping = window.setInterval(function () {
         i++;
@@ -427,7 +424,7 @@
         later(function () { scene.classList.add("q-placed"); }, 1480);
         later(qualFinish, 2000);
       }, step);
-    }, 340);
+    }, 260);
 
     // a sequence that stalls must never keep the papers off the screen
     later(function () {

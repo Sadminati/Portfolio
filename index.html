@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Mohammad Tahmeed Ryan — Portfolio</title>
 <meta name="description" content="Portfolio of Mohammad Tahmeed Ryan — a self-taught tech enthusiast from Bangladesh. Qualifications, certificates and current academic status." />
-<meta name="theme-color" content="#070605" />
+<meta name="theme-color" content="#060505" />
 <meta property="og:title" content="Mohammad Tahmeed Ryan — Portfolio" />
 <meta property="og:description" content="Tech, code and certificates. A short look at who I am and what I've qualified in." />
 <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="assets/styles.css" />
 </head>
@@ -56,22 +56,27 @@
     id="scene-home"
     data-scene="home"
     aria-labelledby="home-title">
-    <div class="scene-bg bg-space" aria-hidden="true">
-      <div class="starfield starfield--far"></div>
-      <div class="starfield starfield--near"></div>
-      <div class="eclipse">
-        <div class="eclipse-corona"></div>
-        <div class="eclipse-sun"></div>
-        <div class="eclipse-moon"></div>
-      </div>
-      <div class="earth"></div>
+    <div class="scene-bg bg-hero" aria-hidden="true">
+      <img
+        class="bg-photo bg-earth"
+        src="assets/img/hero-earth.jpg"
+        alt=""
+        fetchpriority="high"
+        decoding="async" />
+      <img
+        class="bg-photo bg-eclipse"
+        src="assets/img/hero-eclipse.jpg"
+        alt=""
+        fetchpriority="high"
+        decoding="async" />
+      <div class="scrim scrim--hero"></div>
       <div class="grain"></div>
     </div>
 
     <div class="scene-body">
       <div class="container home-layout">
-        <div class="home-copy">
-          <p class="eyebrow">Portfolio · 2026</p>
+        <div class="home-inner">
+          <p class="eyebrow">Portfolio — 2026</p>
           <h1 id="home-title" tabindex="-1">Mohammad<br />Tahmeed Ryan</h1>
           <p class="home-lede">
             An ordinary person from Bangladesh who is interested in tech and coding —
@@ -88,18 +93,13 @@
             <a class="btn btn-primary" href="/qualifications" data-route>View qualifications</a>
             <a class="btn btn-ghost" href="/contact" data-route>Get in touch</a>
           </div>
-        </div>
 
-        <figure class="home-portrait">
-          <span class="portrait-ring">
-            <img
-              src="assets/img/profile.png"
-              onerror="this.onerror=null;this.src='assets/img/profile.svg'"
-              alt="Portrait of Mohammad Tahmeed Ryan"
-              width="680" height="680" />
-          </span>
-          <figcaption>Bangladesh</figcaption>
-        </figure>
+          <p class="credit">
+            Background: <a href="https://commons.wikimedia.org/wiki/File:2024_Total_Solar_Eclipse_Corona.jpg" target="_blank" rel="noreferrer noopener">total solar eclipse, 8 April 2024</a>
+            — Brucewaters, CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:ISS-20_Thunderstorms_on_the_Brazilian_Horizon.jpg" target="_blank" rel="noreferrer noopener">Earth's limb from the ISS</a>
+            — NASA, public domain.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -110,85 +110,81 @@
     id="scene-about"
     data-scene="about"
     aria-labelledby="about-title">
-    <div class="scene-bg bg-desk" aria-hidden="true">
-      <div class="room-glow"></div>
-      <div class="desk-lip"></div>
+    <div class="scene-bg" aria-hidden="true">
+      <img class="bg-photo photo-desk" src="assets/img/scene-about.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="scrim scrim--left"></div>
       <div class="grain"></div>
     </div>
 
     <div class="scene-body">
-      <div class="container scene-inner">
-        <div class="laptop laptop--about">
-          <div class="laptop-lid">
-            <div class="laptop-screen">
-              <div class="screen-bar" aria-hidden="true">
-                <span class="screen-dots"><i></i><i></i><i></i></span>
-                <span class="screen-tab">About me — gravityking.info</span>
+      <div class="container about-layout">
+        <div class="window">
+          <div class="window-bar" aria-hidden="true">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-title">About me — gravityking.info</span>
+          </div>
+
+          <div class="window-body">
+            <p class="eyebrow"><span class="num">01</span> About me</p>
+            <h2 id="about-title" tabindex="-1">The short version,<br />and the honest one.</h2>
+
+            <div class="about-grid">
+              <div class="about-body">
+                <p class="lead">
+                  I am just an ordinary person from Bangladesh who is interested in Tech and Coding.
+                </p>
+                <p>
+                  I like to play games, learn new skills within my time frame of the day, and check out
+                  what is the latest in the era — and that's all about me.
+                </p>
+                <p>
+                  If you are interested, check out my qualifications. Perhaps, take a chance to understand
+                  me and hire me?
+                </p>
               </div>
-              <div class="screen-page">
-                <p class="eyebrow"><span class="num">01</span> About me</p>
-                <h2 id="about-title" tabindex="-1">The short version,<br />and the honest one.</h2>
 
-                <div class="about-grid">
-                  <div class="about-body">
-                    <p class="lead">
-                      I am just an ordinary person from Bangladesh who is interested in Tech and Coding.
-                    </p>
-                    <p>
-                      I like to play games, learn new skills within my time frame of the day, and check out
-                      what is the latest in the era — and that's all about me.
-                    </p>
-                    <p>
-                      If you are interested, check out my qualifications. Perhaps, take a chance to understand
-                      me and hire me?
-                    </p>
-                  </div>
-
-                  <dl class="facts">
-                    <div class="fact">
-                      <dt>Name</dt>
-                      <dd>Mohammad Tahmeed Ryan</dd>
-                    </div>
-                    <div class="fact">
-                      <dt>Age</dt>
-                      <dd>19</dd>
-                    </div>
-                    <div class="fact">
-                      <dt>Based in</dt>
-                      <dd>Bangladesh</dd>
-                    </div>
-                    <div class="fact">
-                      <dt>Focus</dt>
-                      <dd>Technology &amp; self-taught development</dd>
-                    </div>
-                    <div class="fact">
-                      <dt>Email</dt>
-                      <dd><a class="fact-link" href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a></dd>
-                    </div>
-                    <div class="fact">
-                      <dt>Currently</dt>
-                      <dd>Open to opportunities</dd>
-                    </div>
-                  </dl>
+              <dl class="facts">
+                <div class="fact">
+                  <dt>Name</dt>
+                  <dd>Mohammad Tahmeed Ryan</dd>
                 </div>
-              </div>
+                <div class="fact">
+                  <dt>Age</dt>
+                  <dd>19</dd>
+                </div>
+                <div class="fact">
+                  <dt>Based in</dt>
+                  <dd>Bangladesh</dd>
+                </div>
+                <div class="fact">
+                  <dt>Focus</dt>
+                  <dd>Technology &amp; self-taught development</dd>
+                </div>
+                <div class="fact">
+                  <dt>Email</dt>
+                  <dd><a class="fact-link" href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a></dd>
+                </div>
+                <div class="fact">
+                  <dt>Currently</dt>
+                  <dd>Open to opportunities</dd>
+                </div>
+              </dl>
             </div>
           </div>
-          <div class="laptop-base" aria-hidden="true"><span class="laptop-notch"></span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════ QUALIFICATIONS — url, close, papers ══════════════════ -->
+  <!-- ═══════════════════ QUALIFICATIONS — url, then the papers ════════════════ -->
   <section
     class="scene scene--qual"
     id="scene-qualifications"
     data-scene="qualifications"
     aria-labelledby="qual-title">
-    <div class="scene-bg bg-desk bg-desk--deep" aria-hidden="true">
-      <div class="room-glow"></div>
-      <div class="desk-lip"></div>
+    <div class="scene-bg" aria-hidden="true">
+      <img class="bg-photo photo-desk" src="assets/img/scene-qualifications.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="scrim scrim--flat"></div>
       <div class="grain"></div>
     </div>
 
@@ -209,37 +205,27 @@
         </div>
 
         <div class="qual-stage">
-          <div class="laptop laptop--qual" aria-hidden="true">
-            <div class="laptop-lid">
-              <div class="laptop-screen">
-                <div class="browser">
-                  <div class="browser-bar">
-                    <span class="screen-dots"><i></i><i></i><i></i></span>
-                    <span class="urlbar">
-                      <span class="url-lock" aria-hidden="true"></span>
-                      <span class="url-text"><span id="urlText"></span><span class="url-caret" aria-hidden="true"></span></span>
-                    </span>
-                    <span class="browser-menu" aria-hidden="true"></span>
-                  </div>
-                  <div class="browser-view">
-                    <div class="browser-page">
-                      <span class="browser-num">02</span>
-                      <span class="browser-heading">Qualifications</span>
-                      <span class="skeleton w-84"></span>
-                      <span class="skeleton w-62"></span>
-                      <span class="skeleton w-72"></span>
-                      <span class="skeleton w-40"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="browser-window" aria-hidden="true">
+            <div class="window-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="urlbar">
+                <span class="url-lock"></span>
+                <span class="url-text"><span id="urlText"></span><span class="url-caret"></span></span>
+              </span>
+              <span class="browser-menu"></span>
             </div>
-            <div class="laptop-base" aria-hidden="true"><span class="laptop-notch"></span></div>
+            <div class="browser-page">
+              <span class="browser-num">02</span>
+              <span class="browser-heading">Qualifications</span>
+              <span class="skeleton w-84"></span>
+              <span class="skeleton w-62"></span>
+              <span class="skeleton w-72"></span>
+              <span class="skeleton w-40"></span>
+            </div>
           </div>
 
           <div class="papers" id="papers">
-            <article class="paper paper--note" style="--tilt: 0.7deg; --i: 2">
-              <span class="paper-tape" aria-hidden="true"></span>
+            <article class="paper paper--note" style="--tilt: 0.4deg; --i: 2">
               <p class="paper-kicker">More certifications coming soon..</p>
               <p class="paper-sub">
                 I'm new to AI in Python, so I'm learning it in the open. A DeepLearning.AI course is
@@ -265,14 +251,13 @@
               </a>
             </article>
 
-            <article class="paper paper--skills" id="skillsPaper" style="--tilt: -0.8deg; --i: 3" hidden>
-              <span class="paper-clip" aria-hidden="true"></span>
+            <article class="paper paper--skills" id="skillsPaper" style="--tilt: -0.5deg; --i: 3" hidden>
               <p class="paper-kicker">Under qualifications</p>
-              <h3 class="hand-title">Skills</h3>
+              <h3 class="paper-title">Skills</h3>
               <ul class="skills-list">
-                <li><span class="hand-mark" aria-hidden="true">01</span> 5 years of Experience in Python</li>
-                <li><span class="hand-mark" aria-hidden="true">02</span> Website Building using WordPress</li>
-                <li><span class="hand-mark" aria-hidden="true">03</span> Basics of C programming</li>
+                <li><span class="skill-mark" aria-hidden="true">01</span> 5 years of Experience in Python</li>
+                <li><span class="skill-mark" aria-hidden="true">02</span> Website Building using WordPress</li>
+                <li><span class="skill-mark" aria-hidden="true">03</span> Basics of C programming</li>
               </ul>
               <p class="paper-foot">Written as they are, no inflation.</p>
             </article>
@@ -285,18 +270,18 @@
       </div>
     </div>
 
-    <button class="skip-intro" id="skipIntro" type="button" hidden>Skip</button>
+    <button class="skip-intro" id="skipIntro" type="button" hidden>Skip intro</button>
   </section>
 
-  <!-- ═════════════════ ACADEMIC — tablet, pen, maths notebook ═════════════════ -->
+  <!-- ═══════════════════════════ ACADEMIC — the tablet ════════════════════════ -->
   <section
     class="scene scene--academic"
     id="scene-academic"
     data-scene="academic"
     aria-labelledby="academic-title">
-    <div class="scene-bg bg-desk bg-desk--night" aria-hidden="true">
-      <div class="room-glow"></div>
-      <div class="desk-lip"></div>
+    <div class="scene-bg" aria-hidden="true">
+      <img class="bg-photo photo-desk" src="assets/img/scene-academic.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="scrim scrim--left scrim--cool"></div>
       <div class="grain"></div>
     </div>
 
@@ -310,79 +295,46 @@
           </p>
         </div>
 
-        <div class="academic-desk">
-          <div class="notebook" aria-hidden="true">
-            <div class="notebook-page">
-              <p class="notebook-title">Algebra — revision</p>
-              <p class="eq">x² + y² = r²</p>
-              <p class="eq">ax² + bx + c = 0</p>
-              <p class="eq">x = (−b ± √(b² − 4ac)) / 2a</p>
-              <p class="eq eq--aside">∫₀¹ x² dx = ⅓</p>
-              <p class="eq">sin²θ + cos²θ = 1</p>
-              <span class="notebook-margin" aria-hidden="true"></span>
-            </div>
-          </div>
+        <div class="status-block">
+          <span class="badge"><span class="pulse" aria-hidden="true"></span> Ongoing</span>
+          <h3>Edexcel Pearson AS Level</h3>
+          <p class="status-institution">Pearson Edexcel · Bangladesh</p>
+          <p class="status-note">
+            O' Level completed in 2025. AS Level is where the work is right now.
+          </p>
 
-          <div class="tablet">
-            <div class="tablet-bezel">
-              <span class="tablet-camera" aria-hidden="true"></span>
-              <div class="tablet-screen">
-                <div class="status-head">
-                  <span class="badge"><span class="pulse" aria-hidden="true"></span> Ongoing</span>
-                  <h3>Edexcel Pearson AS Level</h3>
-                  <p class="status-institution">Pearson Edexcel · Bangladesh</p>
-                  <p class="status-note">
-                    O' Level completed in 2025. AS Level is where the work is right now.
-                  </p>
-                </div>
-
-                <ol class="status-list">
-                  <li>
-                    <span class="status-year">2025</span>
-                    <div class="status-body">
-                      <h4>Edexcel Pearson O' Level</h4>
-                      <p>Completed · certificate issued</p>
-                    </div>
-                    <span class="status-flag is-done">Completed</span>
-                  </li>
-                  <li>
-                    <span class="status-year">Now</span>
-                    <div class="status-body">
-                      <h4>Edexcel Pearson AS Level</h4>
-                      <p>In progress · current focus</p>
-                    </div>
-                    <span class="status-flag is-live">Ongoing</span>
-                  </li>
-                </ol>
+          <ol class="status-list">
+            <li>
+              <span class="status-year">2025</span>
+              <div class="status-body">
+                <h4>Edexcel Pearson O' Level</h4>
+                <p>Completed · certificate issued</p>
               </div>
-              <span class="tablet-home" aria-hidden="true"></span>
-            </div>
-          </div>
-
-          <div class="stylus" aria-hidden="true">
-            <span class="stylus-tip"></span>
-            <span class="stylus-body"></span>
-            <span class="stylus-clip"></span>
-          </div>
+              <span class="status-flag is-done">Completed</span>
+            </li>
+            <li>
+              <span class="status-year">Now</span>
+              <div class="status-body">
+                <h4>Edexcel Pearson AS Level</h4>
+                <p>In progress · current focus</p>
+              </div>
+              <span class="status-flag is-live">Ongoing</span>
+            </li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ════════════════════ CONTACT — desk, lamp, paper, quill ══════════════════ -->
+  <!-- ════════════════════ CONTACT — the desk, page and quill ══════════════════ -->
   <section
     class="scene scene--contact"
     id="scene-contact"
     data-scene="contact"
     aria-labelledby="contact-title">
-    <div class="scene-bg bg-desk bg-desk--lamp" aria-hidden="true">
-      <div class="lamp" >
-        <span class="lamp-shade"></span>
-        <span class="lamp-stem"></span>
-        <span class="lamp-base"></span>
-      </div>
-      <div class="lamp-pool"></div>
-      <div class="desk-lip"></div>
+    <div class="scene-bg" aria-hidden="true">
+      <img class="bg-photo photo-desk" src="assets/img/scene-contact.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="scrim scrim--left scrim--warm"></div>
       <div class="grain"></div>
     </div>
 
@@ -403,22 +355,13 @@
         </div>
 
         <div class="letter-wrap">
-          <div class="quill" aria-hidden="true">
-            <svg viewBox="0 0 96 168" focusable="false">
-              <path class="quill-vane" d="M84 8C48 14 20 46 12 88c-3 15-2 28 2 37 13-10 29-16 42-28C82 74 88 42 84 8Z"/>
-              <path class="quill-rib" d="M14 125C27 88 46 56 74 26"/>
-              <path class="quill-nib" d="M14 125c-3 9-6 17-10 25 8-4 16-8 24-12"/>
-            </svg>
-            <span class="inkwell"><span class="ink"></span></span>
-          </div>
-
           <div class="letter" id="letter">
             <div class="letter-blank" id="letterBlank">
               <p class="letterhead">M. T. R.</p>
               <span class="letter-rule" aria-hidden="true"></span>
               <span class="letter-rule" aria-hidden="true"></span>
               <span class="letter-rule" aria-hidden="true"></span>
-              <p class="letter-hint">a blank page, waiting</p>
+              <p class="letter-hint">A blank page, waiting.</p>
             </div>
 
             <form class="composer" id="composerForm" novalidate hidden>

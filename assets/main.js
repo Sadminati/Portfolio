@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Behaviour: certificate grid, scroll reveal, sticky header, clean-URL nav.
-   Plain DOM, no dependencies.
+   Mohammad Tahmeed Ryan — portfolio
+   Behaviour: scene router, eclipse intro, laptop sequencing, paper slides,
+   the letter composer. Plain DOM, no dependencies.
    ========================================================================== */
 
 (function () {
@@ -8,27 +9,35 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Sections live at real-looking paths, e.g. /about instead of /#about.
-     Vercel rewrites them to index.html (vercel.json); 404.html hands over any
-     path the rewrites do not cover. */
-  var STORE_KEY = "portfolio:route";
+  /* Sections are full-screen scenes. Each keeps a real-looking path, e.g.
+     /about instead of /#about; Vercel rewrites them to index.html
+     (vercel.json) and 404.html hands over any path the rewrites miss. */
   var ROUTES = {
-    "/": "top",
-    "/about": "about",
-    "/qualifications": "qualifications",
-    "/academic": "academic",
-    "/hobbies": "hobbies",
-    "/contact": "contact"
+    "/": { scene: "home" },
+    "/about": { scene: "about" },
+    "/qualifications": { scene: "qualifications", tab: "certificates" },
+    "/skills": { scene: "qualifications", tab: "skills" },
+    "/academic": { scene: "academic" },
+    "/contact": { scene: "contact" },
+    "/hobbies": { scene: "qualifications", tab: "skills" }
   };
 
-  // set while a programmatic scroll is animating, so the scroll watcher
-  // does not fight it and rewrite the URL halfway through
-  var scrollLockUntil = 0;
-  var onScrollSettled = null;
-  // a deep link still needs to be positioned once the page has fully settled
-  var pendingDeepLink = null;
-  // the section a visitor asked for by link; it wins over "whatever is last"
-  var requestedId = null;
+  var SCENE_PATHS = {
+    home: "/",
+    about: "/about",
+    qualifications: "/qualifications",
+    academic: "/academic",
+    contact: "/contact"
+  };
+
+  var scenes = {};
+  var sceneNodes = document.querySelectorAll(".scene");
+  for (var s = 0; s < sceneNodes.length; s++) {
+    scenes[sceneNodes[s].getAttribute("data-scene")] = sceneNodes[s];
+  }
+
+  var currentScene = null;
+  var currentTab = null;
 
   /* ── paths ──────────────────────────────────────────────────────────── */
 
@@ -42,19 +51,17 @@
     return clean;
   }
 
-  function idFromPath(path) {
+  function routeFor(path) {
     var clean = normalisePath(path);
     return Object.prototype.hasOwnProperty.call(ROUTES, clean) ? ROUTES[clean] : null;
   }
 
-  function pathForId(id) {
-    for (var path in ROUTES) {
-      if (ROUTES[path] === id) return path;
-    }
-    return "/";
+  function canonicalPath(route) {
+    if (route.scene === "qualifications" && route.tab === "skills") return "/skills";
+    return SCENE_PATHS[route.scene] || "/";
   }
 
-  /* ── certificate grid ───────────────────────────────────────────────── */
+  /* ── small helpers ──────────────────────────────────────────────────── */
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -62,6 +69,24 @@
     if (text !== undefined) node.textContent = text;
     return node;
   }
+
+  function sceneBody(scene) {
+    return scene ? scene.querySelector(".scene-body") : null;
+  }
+
+  function scrollSceneTo(el, scene) {
+    var body = sceneBody(scene);
+    if (!body || !el) return;
+    var top = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
+    var target = Math.max(0, top - Math.min(120, body.clientHeight * 0.18));
+    if (typeof body.scrollTo === "function") {
+      body.scrollTo({ top: target, behavior: reduceMotion ? "auto" : "smooth" });
+    } else {
+      body.scrollTop = target;
+    }
+  }
+
+  /* ── certificate grid ───────────────────────────────────────────────── */
 
   function buildThumb(cert) {
     var thumb = el("div", "cert-thumb");
@@ -75,13 +100,13 @@
       // if the file is missing, fall back to the drawn mock
       img.addEventListener("error", function () {
         thumb.innerHTML = "";
-        thumb.appendChild(paperMock(cert));
+        thumb.appendChild(paperMock());
       });
       thumb.appendChild(img);
       return thumb;
     }
 
-    thumb.appendChild(paperMock(cert));
+    thumb.appendChild(paperMock());
     return thumb;
   }
 
@@ -95,10 +120,12 @@
     return paper;
   }
 
-  function buildCard(cert) {
+  function buildCard(cert, index) {
     var href = cert.pdf || cert.image || null;
     var card = document.createElement(href ? "a" : "article");
-    card.className = "cert reveal";
+    card.className = "paper paper--cert";
+    card.style.setProperty("--tilt", (index % 2 ? 0.55 : -0.55) + "deg");
+    card.style.setProperty("--i", String(index));
 
     if (href) {
       card.href = href;
@@ -109,6 +136,10 @@
         "Open certificate: " + cert.title + (cert.pdf ? " (PDF)" : "")
       );
     }
+
+    var tape = el("span", "paper-tape");
+    tape.setAttribute("aria-hidden", "true");
+    card.appendChild(tape);
 
     card.appendChild(buildThumb(cert));
 
@@ -137,44 +168,276 @@
   }
 
   function renderCertificates() {
-    var grid = document.getElementById("certGrid");
-    if (!grid || typeof CERTIFICATES === "undefined") return;
+    var papers = document.getElementById("papers");
+    if (!papers || typeof CERTIFICATES === "undefined") return;
 
     if (!CERTIFICATES.length) {
-      grid.appendChild(el("p", "section-sub", "Certificates are being added."));
+      papers.appendChild(el("p", "section-sub", "Certificates are being added."));
       return;
     }
 
-    var frag = document.createDocumentFragment();
-    CERTIFICATES.forEach(function (cert) {
-      frag.appendChild(buildCard(cert));
+    // certificates go first; the note and the skills paper stay after them
+    var first = papers.firstElementChild;
+    CERTIFICATES.forEach(function (cert, i) {
+      papers.insertBefore(buildCard(cert, i), first);
     });
-    grid.appendChild(frag);
   }
 
-  /* ── scrolling between routes ───────────────────────────────────────── */
+  /* ── scene switching ────────────────────────────────────────────────── */
 
-  function scrollToId(id, smooth) {
-    var animate = smooth && !reduceMotion;
-    var section = id && id !== "top" ? document.getElementById(id) : null;
+  function showScene(name, opts) {
+    var next = scenes[name];
+    if (!next) return;
 
-    scrollLockUntil = Date.now() + (animate ? 820 : 140);
-    if (onScrollSettled) {
-      window.setTimeout(onScrollSettled, animate ? 880 : 200);
+    var options = opts || {};
+    var changed = currentScene !== next;
+    var prev = currentScene;
+
+    if (changed) {
+      if (prev) {
+        prev.classList.remove("is-active");
+        prev.classList.add("is-leaving");
+        prev.setAttribute("aria-hidden", "true");
+        try { prev.inert = true; } catch (err) { /* older engines */ }
+        (function (node) {
+          window.setTimeout(function () { node.classList.remove("is-leaving"); }, 780);
+        })(prev);
+        var pb = sceneBody(prev);
+        if (pb) pb.scrollTop = 0;
+      }
+
+      next.classList.remove("is-leaving");
+      next.classList.add("is-active");
+      next.removeAttribute("aria-hidden");
+      try { next.inert = false; } catch (err) { /* older engines */ }
+
+      var nb = sceneBody(next);
+      if (nb) nb.scrollTop = 0;
+
+      currentScene = next;
+
+      if (name === "home") playHomeIntro();
+      if (name === "qualifications") playQualSequence();
+
+      var heading = next.querySelector("h1, h2");
+      if (heading && !options.keepFocus) {
+        try {
+          heading.focus({ preventScroll: true });
+        } catch (err) {
+          heading.focus();
+        }
+      }
     }
 
-    if (!section) {
-      window.scrollTo({ top: 0, behavior: animate ? "smooth" : "instant" });
+    syncNav();
+  }
+
+  function syncNav() {
+    var links = document.querySelectorAll(".nav a[data-route]");
+    Array.prototype.forEach.call(links, function (link) {
+      var route = routeFor(link.getAttribute("href"));
+      var on = !!route && !!currentScene && route.scene === currentScene.getAttribute("data-scene");
+      link.classList.toggle("is-active", on);
+      if (on) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function navigate(path, opts) {
+    var options = opts || {};
+    var route = routeFor(path) || { scene: "home" };
+
+    showScene(route.scene, { keepFocus: options.instant });
+
+    if (route.scene === "qualifications") {
+      setTab(route.tab || "certificates", {
+        animate: options.animateTab !== false && route.tab === "skills"
+      });
+    }
+
+    currentTab = route.tab || null;
+
+    var canonical = canonicalPath(route);
+    try {
+      if (options.push) {
+        window.history.pushState({}, "", canonical);
+      } else if (options.replace || normalisePath(window.location.pathname) !== canonical) {
+        window.history.replaceState({}, "", canonical);
+      }
+    } catch (err) {
+      /* file:// previews cannot change the path — the scenes still switch */
+    }
+  }
+
+  /* ── qualifications: certificates / skills ──────────────────────────── */
+
+  function setTab(tab, opts) {
+    var options = opts || {};
+    var skills = document.getElementById("skillsPaper");
+    var tabs = document.querySelectorAll(".subtab");
+
+    Array.prototype.forEach.call(tabs, function (link) {
+      var on = link.getAttribute("data-tab") === tab;
+      link.classList.toggle("is-active", on);
+      if (on) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    if (!skills) return;
+
+    if (tab === "skills") {
+      if (skills.hidden) {
+        skills.hidden = false;
+        // one frame of layout so the slide-in has somewhere to slide from
+        void skills.offsetWidth;
+      }
+      skills.classList.add("is-in");
+      if (options.animate) {
+        window.setTimeout(function () {
+          scrollSceneTo(skills, scenes.qualifications);
+        }, 240);
+      }
+    } else {
+      skills.classList.remove("is-in");
+      skills.hidden = true;
+    }
+  }
+
+  /* ── the eclipse ────────────────────────────────────────────────────── */
+
+  var homePlayed = false;
+
+  function playHomeIntro() {
+    var home = scenes.home;
+    if (!home) return;
+
+    if (reduceMotion || homePlayed) {
+      homePlayed = true;
+      home.classList.add("is-lit");
       return;
     }
-    // scroll-padding-top on <html> keeps the sticky header clear
-    section.scrollIntoView({
-      behavior: animate ? "smooth" : "instant",
-      block: "start"
-    });
+
+    home.classList.remove("is-lit");
+    homePlayed = true;
+    window.setTimeout(function () { home.classList.add("is-lit"); }, 2350);
+    // if anything above ever throws, the homepage still arrives
+    window.setTimeout(function () { home.classList.add("is-lit"); }, 4200);
   }
 
-  function onNavClick(event) {
+  /* ── qualifications: type the address, close, lay the papers down ───── */
+
+  var QUAL_URL = "gravityking.info/qualifications";
+  var qualTimers = [];
+  var qualTyping = null;
+  var qualPlayed = false;
+
+  function later(fn, ms) {
+    qualTimers.push(window.setTimeout(fn, ms));
+  }
+
+  function clearQualTimers() {
+    qualTimers.forEach(window.clearTimeout);
+    qualTimers = [];
+    if (qualTyping) {
+      window.clearInterval(qualTyping);
+      qualTyping = null;
+    }
+  }
+
+  function qualFinish() {
+    var scene = scenes.qualifications;
+    if (!scene) return;
+    scene.classList.add("q-done");
+    var skip = document.getElementById("skipIntro");
+    if (skip) skip.hidden = true;
+
+    // lean in to the papers that were just set down
+    var body = sceneBody(scene);
+    var papers = document.getElementById("papers");
+    if (!body || !papers || reduceMotion) return;
+    if (body.scrollHeight <= body.clientHeight + 40) return;
+    window.setTimeout(function () {
+      if (!scene.classList.contains("is-active")) return;
+      if (body.scrollTop > 24) return;
+      body.scrollTo({ top: Math.min(160, body.scrollHeight - body.clientHeight), behavior: "smooth" });
+    }, 260);
+  }
+
+  function skipQual() {
+    var scene = scenes.qualifications;
+    if (!scene) return;
+    clearQualTimers();
+    var url = document.getElementById("urlText");
+    if (url) url.textContent = QUAL_URL;
+    scene.classList.remove("q-typing", "q-zoomed", "q-closing");
+    scene.classList.add("q-open", "q-placed", "q-done");
+    var skip = document.getElementById("skipIntro");
+    if (skip) skip.hidden = true;
+    qualPlayed = true;
+  }
+
+  function playQualSequence() {
+    var scene = scenes.qualifications;
+    if (!scene) return;
+
+    clearQualTimers();
+    var url = document.getElementById("urlText");
+    var skip = document.getElementById("skipIntro");
+    var fast = reduceMotion || qualPlayed;
+
+    scene.classList.remove("q-open", "q-typing", "q-zoomed", "q-closing", "q-placed", "q-done");
+
+    if (url) url.textContent = fast ? QUAL_URL : "";
+    if (skip) skip.hidden = fast;
+
+    if (fast) {
+      qualPlayed = true;
+      scene.classList.add("q-open", "q-placed", "q-done");
+      return;
+    }
+
+    qualPlayed = true;
+    scene.classList.add("q-open", "q-typing");
+
+    var i = 0;
+    var step = window.innerWidth < 620 ? 24 : 34;
+
+    // let the lid come up first, then type as if by a hand you cannot see
+    later(function () {
+      qualTyping = window.setInterval(function () {
+        i++;
+        if (url) url.textContent = QUAL_URL.slice(0, i);
+        if (i < QUAL_URL.length) return;
+
+        window.clearInterval(qualTyping);
+        qualTyping = null;
+        scene.classList.remove("q-typing");
+
+        later(function () { scene.classList.add("q-zoomed"); }, 260);
+        later(function () {
+          scene.classList.remove("q-zoomed");
+          scene.classList.add("q-closing");
+        }, 900);
+        later(function () { scene.classList.add("q-placed"); }, 1480);
+        later(qualFinish, 2000);
+      }, step);
+    }, 340);
+
+    // a sequence that stalls must never keep the papers off the screen
+    later(function () {
+      if (!scene.classList.contains("q-placed")) skipQual();
+    }, 6500);
+  }
+
+  /* ── routing ────────────────────────────────────────────────────────── */
+
+  function onLinkClick(event) {
     if (
       event.defaultPrevented ||
       event.button !== 0 ||
@@ -186,213 +449,43 @@
       return;
     }
 
-    var link = event.target.closest ? event.target.closest("a") : null;
+    var link = event.target.closest ? event.target.closest("a[data-route]") : null;
     if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
 
-    var href = link.getAttribute("href");
-    if (!href || href.charAt(0) !== "/" || href.charAt(1) === "/") return;
+    var route = routeFor(link.getAttribute("href"));
+    if (!route) return;
 
-    var id = idFromPath(href);
-    if (!id) return;
-
-    requestedId = id;
     event.preventDefault();
+    var sameScene = currentScene && route.scene === currentScene.getAttribute("data-scene");
 
-    var path = pathForId(id);
-    if (normalisePath(window.location.pathname) !== path || window.location.search) {
-      try {
-        window.history.pushState({}, "", path);
-      } catch (err) {
-        /* file:// previews cannot change the path — scrolling still works */
-      }
+    navigate(link.getAttribute("href"), {
+      push: true,
+      animateTab: sameScene && route.tab === "skills"
+    });
+
+    if (sameScene && route.scene === "qualifications" && route.tab === "skills") {
+      // clicking the tab you are already on still shows the paper
+      revealSkills();
     }
-    scrollToId(id, true);
+  }
+
+  function revealSkills() {
+    var skills = document.getElementById("skillsPaper");
+    if (!skills || skills.hidden) return;
+    scrollSceneTo(skills, scenes.qualifications);
   }
 
   function setupRouting() {
-    // deep link that arrived through 404.html rather than a rewrite
-    var stored = null;
-    try {
-      stored = window.sessionStorage.getItem(STORE_KEY);
-      if (stored) window.sessionStorage.removeItem(STORE_KEY);
-    } catch (err) {
-      stored = null;
-    }
+    var start = routeFor(window.location.pathname);
+    if (!start) start = { scene: "home" };
 
-    var startId = idFromPath(stored || window.location.pathname);
-    if (startId) {
-      var startPath = pathForId(startId);
-      if (normalisePath(window.location.pathname) !== startPath) {
-        try {
-          window.history.replaceState({}, "", startPath);
-        } catch (err) {
-          /* ignore */
-        }
-      }
-      if (startId !== "top") {
-        requestedId = startId;
-        pendingDeepLink = startId;
-        // next frame for the first attempt, then again on load, because
-        // fonts and images can still change the section offsets
-        window.requestAnimationFrame(function () {
-          scrollToId(startId, false);
-        });
-        window.addEventListener("load", function () {
-          if (!pendingDeepLink) return;
-          var id = pendingDeepLink;
-          pendingDeepLink = null;
-          scrollToId(id, false);
-        });
-        // if the visitor takes over first, leave them where they are
-        ["wheel", "touchstart", "keydown"].forEach(function (type) {
-          window.addEventListener(
-            type,
-            function () { pendingDeepLink = null; },
-            { once: true, passive: true }
-          );
-        });
-      }
-    }
+    navigate(window.location.pathname, { replace: true, instant: true, animateTab: false });
 
-    document.addEventListener("click", onNavClick);
+    document.addEventListener("click", onLinkClick);
 
     window.addEventListener("popstate", function () {
-      var id = idFromPath(window.location.pathname);
-      if (id) scrollToId(id, true);
+      navigate(window.location.pathname, { animateTab: false });
     });
-  }
-
-  /* ── scroll reveal ──────────────────────────────────────────────────── */
-
-  function setupReveal() {
-    var items = document.querySelectorAll(".reveal");
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      items.forEach(function (n) { n.classList.add("is-in"); });
-      return;
-    }
-
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-
-    items.forEach(function (n) { io.observe(n); });
-  }
-
-  /* ── sticky header state ────────────────────────────────────────────── */
-
-  function setupHeader() {
-    var header = document.getElementById("siteHeader");
-    if (!header) return;
-
-    var lightZone = document.getElementById("contact");
-
-    var onScroll = function () {
-      header.classList.toggle("is-stuck", window.scrollY > 8);
-      if (lightZone) {
-        // once the red → white fade has scrolled past, flip the header too
-        header.classList.toggle(
-          "theme-light",
-          lightZone.getBoundingClientRect().top <= -200
-        );
-      }
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  /* ── active nav link + the path in the address bar ──────────────────── */
-
-  function setupNavSync() {
-    var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
-    if (!links.length) return;
-
-    var items = links.map(function (link) {
-      var id = idFromPath(link.getAttribute("href"));
-      return {
-        link: link,
-        id: id,
-        section: id && id !== "top" ? document.getElementById(id) : null
-      };
-    });
-
-    var activePath = null;
-    var queued = false;
-
-    function update() {
-      queued = false;
-      if (Date.now() < scrollLockUntil) return;
-
-      var marker = window.scrollY + window.innerHeight * 0.35;
-      var atBottom =
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 4;
-      var active = items[0]; // Home
-
-      items.forEach(function (item) {
-        if (!item.section) return;
-        var top = item.section.getBoundingClientRect().top + window.scrollY;
-        if (top <= marker) active = item;
-      });
-
-      if (atBottom) {
-        // the last section cannot always be scrolled to the top, so at the
-        // bottom a requested section beats the one that happens to be last
-        var wanted = null;
-        for (var i = 0; i < items.length; i++) {
-          if (items[i].id === requestedId) wanted = items[i];
-        }
-        if (wanted && wanted.section) {
-          active = wanted;
-        } else {
-          for (var j = items.length - 1; j >= 0; j--) {
-            if (items[j].section) { active = items[j]; break; }
-          }
-        }
-      }
-
-      items.forEach(function (item) {
-        if (item.link) item.link.classList.toggle("is-active", item === active);
-      });
-
-      // a deep link is still scrolling into place: keep its path
-      if (pendingDeepLink) return;
-
-      var path = pathForId(active.id);
-
-      if (path !== activePath) {
-        activePath = path;
-        if (normalisePath(window.location.pathname) !== path) {
-          try {
-            window.history.replaceState({}, "", path);
-          } catch (err) {
-            /* ignore */
-          }
-        }
-      }
-    }
-
-    onScrollSettled = update;
-
-    var request = function () {
-      // a scroll we did not start hands control back to the scroll position
-      if (Date.now() > scrollLockUntil) requestedId = null;
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
   }
 
   /* ── small-screen section menu ──────────────────────────────────────── */
@@ -427,11 +520,11 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 620) setOpen(false);
+      if (window.innerWidth > 720) setOpen(false);
     });
   }
 
-  /* ── message composer ───────────────────────────────────────────────── */
+  /* ── the letter ─────────────────────────────────────────────────────── */
 
   var MAIL_TO = "tahmeedryan@gravityking.info";
   var MIN_WORDS = 15;
@@ -455,21 +548,13 @@
      filed under Sent along with everything else they write. */
   function setupComposer() {
     var openBtn = document.getElementById("composerOpen");
-    var dialog = document.getElementById("composerDialog");
-    if (!openBtn || !dialog) return;
+    var letter = document.getElementById("letter");
+    if (!openBtn || !letter) return;
 
-    // no <dialog> support: keep a working mail link rather than a dead button
-    if (typeof dialog.showModal !== "function") {
-      openBtn.addEventListener("click", function () {
-        window.open(
-          GMAIL_COMPOSE + "&to=" + encodeURIComponent(MAIL_TO),
-          "_blank",
-          "noopener"
-        );
-      });
-      return;
-    }
+    if (typeof letter.scrollIntoView !== "function") return;
 
+    var blank = document.getElementById("letterBlank");
+    var closeLetterBtn = document.getElementById("composerClose");
     var form = document.getElementById("composerForm");
     var email = document.getElementById("composerEmail");
     var emailError = document.getElementById("composerEmailError");
@@ -501,6 +586,10 @@
 
     function words() {
       return countWords(editor.textContent);
+    }
+
+    function isOpen() {
+      return letter.classList.contains("is-open");
     }
 
     function showView(view) {
@@ -553,11 +642,132 @@
       );
     }
 
-    function setDoneNote(formatted) {
-      doneNote.textContent = formatted
-        ? "Your mail window opened with this message ready. Click into it, press Ctrl+A then Ctrl+V to bring the formatting across, then send from there. If nothing opened, copy the message and mail it to the address below."
-        : "Your mail window opened with this message ready. Press Send there — it comes straight to me, and a copy stays in your Sent folder. If nothing opened, copy the message and mail it to the address below.";
+    function openLetter() {
+      letter.classList.add("is-open");
+      blank.hidden = true;
+      closeLetterBtn.hidden = false;
+      openBtn.setAttribute("aria-expanded", "true");
+      showView("write");
+      sync();
+      window.setTimeout(function () {
+        scrollSceneTo(letter, scenes.contact);
+      }, 60);
+      window.setTimeout(function () {
+        if (window.innerWidth > 620) {
+          try {
+            email.focus({ preventScroll: true });
+          } catch (err) {
+            email.focus();
+          }
+        }
+      }, 340);
     }
+
+    function resetLetter() {
+      form.reset();
+      editor.innerHTML = "";
+      lastMessage = null;
+      doneCopy.textContent = "Copy message";
+      showEmailError(false);
+      showView("write");
+      sync();
+      markToolbar();
+    }
+
+    function closeLetter() {
+      letter.classList.remove("is-open");
+      blank.hidden = false;
+      closeLetterBtn.hidden = true;
+      openBtn.setAttribute("aria-expanded", "false");
+      resetLetter();
+      try {
+        openBtn.focus({ preventScroll: true });
+      } catch (err) {
+        openBtn.focus();
+      }
+    }
+
+    function requestCancel() {
+      if (words() === 0 && email.value.trim() === "") {
+        closeLetter();
+        return;
+      }
+      showView("confirm");
+      confirmReturn.focus();
+    }
+
+    openBtn.addEventListener("click", function () {
+      if (isOpen()) {
+        revealLetter();
+        return;
+      }
+      openLetter();
+    });
+
+    function revealLetter() {
+      scrollSceneTo(letter, scenes.contact);
+    }
+
+    closeLetterBtn.addEventListener("click", requestCancel);
+    cancelBtn.addEventListener("click", requestCancel);
+
+    confirmReturn.addEventListener("click", function () {
+      showView("write");
+      (words() ? editor : email).focus();
+    });
+
+    confirmSure.addEventListener("click", closeLetter);
+    doneClose.addEventListener("click", closeLetter);
+
+    email.addEventListener("input", function () {
+      showEmailError(false);
+    });
+
+    editor.addEventListener("input", sync);
+
+    document.addEventListener("selectionchange", function () {
+      if (!isOpen() || form.hidden) return;
+      markToolbar();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !isOpen()) return;
+      if (!doneView.hidden) {
+        closeLetter();
+        return;
+      }
+      if (!confirmView.hidden) {
+        showView("write");
+        return;
+      }
+      requestCancel();
+    });
+
+    /* keep the caret while a toolbar button is pressed */
+    toolbar.addEventListener("mousedown", function (event) {
+      if (event.target.closest("button")) event.preventDefault();
+    });
+
+    toolbar.addEventListener("click", function (event) {
+      var btn = event.target.closest("button");
+      if (!btn) return;
+
+      var cmd = btn.getAttribute("data-cmd");
+      var size = btn.getAttribute("data-size");
+
+      if (!insideEditor()) editor.focus();
+
+      try {
+        if (cmd) document.execCommand(cmd, false, btn.getAttribute("data-color") || null);
+        if (size) document.execCommand("fontSize", false, size);
+      } catch (err) {
+        /* an engine that refuses the command simply leaves the text alone */
+      }
+
+      editor.focus();
+      sync();
+      markToolbar();
+    });
 
     /* the styled copy, so a paste keeps bold, italics, size and highlight */
     function copyRich(html, plain) {
@@ -600,109 +810,6 @@
       document.body.removeChild(area);
       return copied;
     }
-
-    function openDialog() {
-      if (dialog.open) return;
-      dialog.showModal();
-      document.body.style.setProperty(
-        "--scrollbar-w",
-        Math.max(0, window.innerWidth - document.documentElement.clientWidth) + "px"
-      );
-      document.body.classList.add("is-composing");
-      showView("write");
-      sync();
-      if (window.innerWidth > 620) email.focus();
-    }
-
-    function requestCancel() {
-      // nothing worth confirming: just get out of the way
-      if (words() === 0 && email.value.trim() === "") {
-        dialog.close();
-        return;
-      }
-      showView("confirm");
-      confirmReturn.focus();
-    }
-
-    openBtn.addEventListener("click", openDialog);
-
-    dialog.addEventListener("close", function () {
-      document.body.classList.remove("is-composing");
-      document.body.style.removeProperty("--scrollbar-w");
-      form.reset();
-      editor.innerHTML = "";
-      lastMessage = null;
-      doneCopy.textContent = "Copy message";
-      showEmailError(false);
-      showView("write");
-      sync();
-      markToolbar();
-    });
-
-    dialog.addEventListener("cancel", function (event) {
-      event.preventDefault();
-      if (!doneView.hidden) {
-        dialog.close();
-        return;
-      }
-      if (!confirmView.hidden) {
-        showView("write");
-        return;
-      }
-      requestCancel();
-    });
-
-    email.addEventListener("input", function () {
-      showEmailError(false);
-    });
-
-    editor.addEventListener("input", sync);
-
-    document.addEventListener("selectionchange", function () {
-      if (!dialog.open || form.hidden) return;
-      markToolbar();
-    });
-
-    /* keep the caret while a toolbar button is pressed */
-    toolbar.addEventListener("mousedown", function (event) {
-      if (event.target.closest("button")) event.preventDefault();
-    });
-
-    toolbar.addEventListener("click", function (event) {
-      var btn = event.target.closest("button");
-      if (!btn) return;
-
-      var cmd = btn.getAttribute("data-cmd");
-      var size = btn.getAttribute("data-size");
-
-      if (!insideEditor()) editor.focus();
-
-      try {
-        if (cmd) document.execCommand(cmd, false, btn.getAttribute("data-color") || null);
-        if (size) document.execCommand("fontSize", false, size);
-      } catch (err) {
-        /* an engine that refuses the command simply leaves the text alone */
-      }
-
-      editor.focus();
-      sync();
-      markToolbar();
-    });
-
-    cancelBtn.addEventListener("click", requestCancel);
-
-    confirmReturn.addEventListener("click", function () {
-      showView("write");
-      (words() ? editor : email).focus();
-    });
-
-    confirmSure.addEventListener("click", function () {
-      dialog.close();
-    });
-
-    doneClose.addEventListener("click", function () {
-      dialog.close();
-    });
 
     doneCopy.addEventListener("click", function () {
       if (!lastMessage) return;
@@ -759,9 +866,10 @@
         "</div>";
 
       lastMessage = { html: html, plain: plain };
-      setDoneNote(true);
+      doneNote.textContent =
+        "Your mail window opened with this message ready. Press Send there — it comes straight to me, and a copy stays in your Sent folder. If nothing opened, copy the message and mail it to the address below.";
       copyRich(html, plain).catch(function () {
-        setDoneNote(false);
+        /* the copy button stays available for a manual copy */
       });
 
       var url =
@@ -797,16 +905,19 @@
 
   function boot() {
     renderCertificates();
-    setupReveal();
-    setupHeader();
     setupNavToggle();
     setupComposer();
-    // routing first: it claims the path before nav sync can rewrite it
     setupRouting();
-    setupNavSync();
 
     var year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());
+
+    if (currentScene && currentScene.getAttribute("data-scene") === "home") {
+      playHomeIntro();
+    }
+
+    var skip = document.getElementById("skipIntro");
+    if (skip) skip.addEventListener("click", skipQual);
   }
 
   if (document.readyState === "loading") {

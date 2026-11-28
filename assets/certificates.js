@@ -19,14 +19,6 @@
 
 const CERTIFICATES = [
   {
-    title: "Ultimate Canva Course — Become a Freelance Graphic Designer",
-    issuer: "Udemy",
-    date: "July 2026",
-    image: "assets/certs/udemy-canva-freelance-graphic-design.webp",
-    pdf: null,
-    tags: ["Canva", "Graphic design", "Freelancing"]
-  },
-  {
     title: "Python Basics Coding for Absolute Beginners : Programming",
     issuer: "Udemy",
     date: "July 2026",

@@ -4,6 +4,7 @@
   "rewrites": [
     { "source": "/about", "destination": "/index.html" },
     { "source": "/qualifications", "destination": "/index.html" },
+    { "source": "/skills", "destination": "/index.html" },
     { "source": "/academic", "destination": "/index.html" },
     { "source": "/hobbies", "destination": "/index.html" },
     { "source": "/contact", "destination": "/index.html" }

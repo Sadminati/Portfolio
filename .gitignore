@@ -1,0 +1,5 @@
+# Local-only scratch space: the demo video goes here and is never committed.
+_demo-inbox/
+
+.DS_Store
+Thumbs.db

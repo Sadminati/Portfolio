@@ -5,21 +5,29 @@ Hosted on **Vercel** straight from the repository root; `vercel.json` teaches it
 the clean section URLs.
 
 ```
-index.html                    page structure and copy
-assets/styles.css             all styling (black → brown → red → white palette)
-assets/main.js                certificate rendering, scroll reveal, nav, header
+index.html                    every scene: the copy and the set-dressing
+assets/styles.css             all styling (space, desks, paper, device art)
+assets/main.js                scene router, eclipse, laptop sequence, letter
 assets/certificates.js        ← the only file you edit to add certificates
 assets/img/profile.png        your photo
 assets/img/og.jpg             1200×630 card shown when a link is shared
 assets/img/profile.svg        fallback shown if the photo is ever missing
-assets/certs/                 certificate images + the two course teasers
-vercel.json                   rewrites /about, /hobbies, … to index.html
+assets/certs/                 certificate images + the course teaser
+vercel.json                   rewrites /about, /skills, … to index.html
 404.html                      not-found page for paths that don't exist
 ```
 
-The whole page is one slow colour transition: black at the top, through brown
-and red, into white for the contact section and footer. Text colours follow it
-(the `theme-dark` / `theme-light` classes on each section).
+Every section is its own full-screen **scene** with its own background: space
+with an eclipse for the homepage, a desk with a laptop for About me, the laptop
+typing its own address before the certificates are laid out for Qualifications,
+a tablet and a pen resting on a maths notebook for Academic, and a lamp-lit desk
+with a blank page and a quill for Contact. `assets/main.js` crossfades between
+them; only one scene is ever on screen, and each scene scrolls on its own.
+
+The type was chosen to read like a person wrote the page: **Fraunces** for
+headings, **Karla** for body copy and **Caveat** for the hand-written notes,
+all from Google Fonts. The stacks fall back to Georgia / Segoe UI / a script
+face if the fonts cannot be fetched.
 
 ## Adding a certificate
 
@@ -58,9 +66,9 @@ clickable. Vercel redeploys about 30 seconds after a push.
 
 ## Upcoming certifications (teasers)
 
-Under the certificate grid, `index.html` has a `.teaser` block listing the two
-DeepLearning.AI courses in progress, each with its course link and a cropped
-screenshot in `assets/certs/teaser-*.webp`. To change one:
+The `paper--note` block in `index.html` lists the DeepLearning.AI course still
+in progress, with its course link and a cropped screenshot in
+`assets/certs/teaser-chatgpt-prompt-engineering.webp`. To change it:
 
 - edit the course name in the `alt` text and the `<a href="…">` around the card;
 - edit the badge text (`In progress` / `Starting soon`) or the one-line
@@ -74,23 +82,26 @@ in `assets/certificates.js` instead.
 
 The sections have real-looking addresses — no `#` in the address bar:
 
-| Path              | Section                |
-|-------------------|------------------------|
-| `/`               | Home (top of the page) |
-| `/about`          | About me               |
-| `/qualifications` | Qualifications         |
-| `/academic`       | Current academic status|
-| `/hobbies`        | Hobbies                |
-| `/contact`        | Contact                |
+| Path              | Scene                              |
+|-------------------|------------------------------------|
+| `/`               | Home — the eclipse                 |
+| `/about`          | About me — the laptop              |
+| `/qualifications` | Qualifications — the papers        |
+| `/skills`         | Qualifications, Skills paper       |
+| `/academic`       | Academic — the tablet              |
+| `/contact`        | Contact — the desk, page and quill |
 
-It is still one single page. `assets/main.js` intercepts the nav clicks, scrolls
-smoothly and updates the address bar with the History API; the same file also
-scrolls to the right section when a path is opened directly.
+It is still one single document. `assets/main.js` intercepts the nav clicks,
+crossfades to the matching scene and updates the address bar with the History
+API; the same file opens the right scene when a path is visited directly.
+
+`/skills` is the Skills paper under Qualifications — a second paper that slides
+in beside the certificates. It is deliberately not a separate nav item.
 
 On Vercel, `vercel.json` rewrites those paths to `index.html`, so a direct visit
-or a refresh on `/about` just works — `assets/main.js` scrolls to the section
-before the scroll watcher is allowed to touch the address bar. `trailingSlash`
-is off, so `/about/` is redirected to `/about` instead of 404ing.
+or a refresh on `/about` just works. `/hobbies` still rewrites too and lands on
+the Skills paper, so an old bookmark keeps working. `trailingSlash` is off, so
+`/about/` is redirected to `/about` instead of 404ing.
 
 Any other address gets `404.html`, a small not-found page that links to every
 section. Below 620px the inline nav is replaced by a **Sections** button in the
@@ -102,14 +113,23 @@ resolves there — use the nav links.
 
 ## Academic status
 
-The two qualification rows live in `index.html` under `id="academic"`.
+The two qualification rows live in `index.html` inside the tablet screen, in
+the scene with `id="scene-academic"`.
 
 ## Contact
 
 The business address `tahmeedryan@gravityking.info` is used in the contact
-section, the About facts and the footer. The **Email me** button opens Gmail
-compose with the address already filled in; the plain-text links stay
-`mailto:` so the address can still be copied. There is no GitHub link on the page.
+scene, the About facts and the footer. The blank page on the desk *is* the form:
+**Email me** turns it over and the message composer appears on the paper, with
+Cancel, Send and a discard confirmation. Sending opens Gmail compose with the
+address and message already filled in; the plain-text links stay `mailto:` so
+the address can still be copied. There is no GitHub link on the page.
+
+## Demo video inbox
+
+`_demo-inbox/` is git-ignored. A screen recording dropped in there (`.mp4`,
+`.webm`, `.mov`, `.gif` — anything) stays on this computer and is never
+committed or deployed.
 
 ## Local preview
 

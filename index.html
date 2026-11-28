@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Mohammad Tahmeed Ryan — Portfolio</title>
 <meta name="description" content="Portfolio of Mohammad Tahmeed Ryan — a self-taught tech enthusiast from Bangladesh. Qualifications, certificates and current academic status." />
 <meta name="theme-color" content="#070605" />
@@ -20,24 +20,24 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body class="theme-dark">
 
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
-    <a class="wordmark" href="/" aria-label="Home">
+    <a class="wordmark" href="/" data-route aria-label="Home">
       <span class="wordmark-dot" aria-hidden="true"></span>
       Tahmeed Ryan
     </a>
     <nav class="nav" id="siteNav" aria-label="Sections">
-      <a href="/">Home</a>
-      <a href="/about">About me</a>
-      <a href="/qualifications">Qualifications</a>
-      <a href="/academic">Academic</a>
-      <a href="/hobbies">Hobbies</a>
-      <a href="/contact">Contact</a>
+      <a href="/" data-route>Home</a>
+      <a href="/about" data-route>About me</a>
+      <a href="/qualifications" data-route>Qualifications</a>
+      <a href="/academic" data-route>Academic</a>
+      <a href="/contact" data-route>Contact</a>
     </nav>
     <button
       class="nav-toggle"
@@ -48,402 +48,492 @@
   </div>
 </header>
 
-<main id="top">
+<main class="stage" id="stage">
 
-  <!-- ─────────────────────────── HERO ─────────────────────────── -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Portfolio · 2026</p>
-        <h1>Mohammad<br />Tahmeed Ryan</h1>
-        <p class="hero-lede">
-          An ordinary person from Bangladesh who is interested in tech and coding —
-          and who is quietly building a paper trail for every skill he claims.
-        </p>
-        <div class="hero-meta">
-          <span>Bangladesh</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>19 years old</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>Tech &amp; Coding</span>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/qualifications">View qualifications</a>
-          <a class="btn btn-ghost" href="/contact">Get in touch</a>
-        </div>
+  <!-- ═══════════════════════════ HOME — the eclipse ═══════════════════════════ -->
+  <section
+    class="scene scene--home is-active"
+    id="scene-home"
+    data-scene="home"
+    aria-labelledby="home-title">
+    <div class="scene-bg bg-space" aria-hidden="true">
+      <div class="starfield starfield--far"></div>
+      <div class="starfield starfield--near"></div>
+      <div class="eclipse">
+        <div class="eclipse-corona"></div>
+        <div class="eclipse-sun"></div>
+        <div class="eclipse-moon"></div>
       </div>
+      <div class="earth"></div>
+      <div class="grain"></div>
+    </div>
 
-      <div class="hero-portrait">
-        <figure class="portrait-frame">
-          <img
-            src="assets/img/profile.png"
-            onerror="this.onerror=null;this.src='assets/img/profile.svg'"
-            alt="Portrait of Mohammad Tahmeed Ryan"
-            width="680" height="680" />
+    <div class="scene-body">
+      <div class="container home-layout">
+        <div class="home-copy">
+          <p class="eyebrow">Portfolio · 2026</p>
+          <h1 id="home-title" tabindex="-1">Mohammad<br />Tahmeed Ryan</h1>
+          <p class="home-lede">
+            An ordinary person from Bangladesh who is interested in tech and coding —
+            and who is quietly building a paper trail for every skill he claims.
+          </p>
+          <div class="home-meta">
+            <span>Bangladesh</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>19 years old</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Tech &amp; Coding</span>
+          </div>
+          <div class="home-actions">
+            <a class="btn btn-primary" href="/qualifications" data-route>View qualifications</a>
+            <a class="btn btn-ghost" href="/contact" data-route>Get in touch</a>
+          </div>
+        </div>
+
+        <figure class="home-portrait">
+          <span class="portrait-ring">
+            <img
+              src="assets/img/profile.png"
+              onerror="this.onerror=null;this.src='assets/img/profile.svg'"
+              alt="Portrait of Mohammad Tahmeed Ryan"
+              width="680" height="680" />
+          </span>
+          <figcaption>Bangladesh</figcaption>
         </figure>
-        <p class="portrait-caption">Bangladesh</p>
       </div>
     </div>
   </section>
 
-  <!-- ─────────────────────────── ABOUT ─────────────────────────── -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="num">01</span> About me</p>
-        <h2>The short version,<br />and the honest one.</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-body reveal">
-          <p class="lead">
-            I am just an ordinary person from Bangladesh who is interested in Tech and Coding.
-          </p>
-          <p>
-            I like to play games, learn new skills within my time frame of the day, and check out
-            what is the latest in the era — and that's all about me.
-          </p>
-          <p>
-            If you are interested, check out my qualifications. Perhaps, take a chance to understand
-            me and hire me?
-          </p>
-        </div>
-
-        <dl class="facts reveal">
-          <div class="fact">
-            <dt>Name</dt>
-            <dd>Mohammad Tahmeed Ryan</dd>
-          </div>
-          <div class="fact">
-            <dt>Age</dt>
-            <dd>19</dd>
-          </div>
-          <div class="fact">
-            <dt>Based in</dt>
-            <dd>Bangladesh</dd>
-          </div>
-          <div class="fact">
-            <dt>Focus</dt>
-            <dd>Technology &amp; self-taught development</dd>
-          </div>
-          <div class="fact">
-            <dt>Email</dt>
-            <dd><a class="fact-link" href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a></dd>
-          </div>
-          <div class="fact">
-            <dt>Currently</dt>
-            <dd>Open to opportunities</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────── QUALIFICATIONS ─────────────────────── -->
-  <section class="section section-alt" id="qualifications">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="num">02</span> Qualifications</p>
-        <h2>Certificates, as proof.</h2>
-        <p class="section-sub">
-          Every claim on this page is backed by a document. Open any card to read the
-          original certificate.
-        </p>
-      </div>
-
-      <div class="cert-grid" id="certGrid" aria-live="polite"></div>
-
-      <div class="teaser reveal">
-        <p class="teaser-title">More Certifications Coming Soon..</p>
-        <p class="teaser-sub">
-          I'm new to AI in Python, so I'm learning it in the open. Two DeepLearning.AI
-          courses are underway right now — their certificates will land here the moment
-          they're finished.
-        </p>
-
-        <div class="teaser-grid">
-          <a
-            class="teaser-card"
-            href="https://coursera.org/share/4482a32fb8f8ff9ede4fc415bfa269a0"
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="AI Python for Beginners on Coursera (opens in a new tab)">
-            <img
-              class="teaser-banner"
-              src="assets/certs/teaser-ai-python-beginners.webp"
-              alt="DeepLearning.AI course card: AI Python for Beginners"
-              width="818" height="92" loading="lazy" decoding="async" />
-            <div class="teaser-body">
-              <p class="teaser-name">AI Python for Beginners</p>
-              <span class="teaser-badge">In progress</span>
-              <p class="teaser-desc">Python fundamentals, learned by building with AI from the first lesson.</p>
-              <span class="teaser-link">View on Coursera ↗</span>
-            </div>
-          </a>
-
-          <a
-            class="teaser-card"
-            href="https://coursera.org/share/16f422f52984107839496d2222b3b129"
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="ChatGPT Prompt Engineering for Developers on Coursera (opens in a new tab)">
-            <img
-              class="teaser-banner"
-              src="assets/certs/teaser-chatgpt-prompt-engineering.webp"
-              alt="DeepLearning.AI course card: ChatGPT Prompt Engineering for Developers"
-              width="811" height="92" loading="lazy" decoding="async" />
-            <div class="teaser-body">
-              <p class="teaser-name">ChatGPT Prompt Engineering for Developers</p>
-              <span class="teaser-badge">Starting soon</span>
-              <p class="teaser-desc">Prompting that holds up in real code — clear instructions, reviewable output.</p>
-              <span class="teaser-link">View on Coursera ↗</span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <p class="cert-note reveal">
-        Certificates are issued by the organisations named on each document. Each card opens the original file in a new tab.
-      </p>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────── ACADEMIC ─────────────────────────── -->
-  <section class="section" id="academic">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="num">03</span> Current academic status</p>
-        <h2>Where I am right now.</h2>
-        <p class="section-sub">
-          Two Pearson Edexcel qualifications — one finished, one in progress.
-        </p>
-      </div>
-
-      <div class="status-card reveal">
-        <div class="status-head">
-          <span class="badge"><span class="pulse" aria-hidden="true"></span> Ongoing</span>
-          <h3>Edexcel Pearson AS Level</h3>
-          <p class="status-institution">Pearson Edexcel · Bangladesh</p>
-          <p class="status-note">
-            O' Level completed in 2025. AS Level is where the work is right now.
-          </p>
-        </div>
-
-        <ol class="status-list">
-          <li>
-            <span class="status-year">2025</span>
-            <div class="status-body">
-              <h4>Edexcel Pearson O' Level</h4>
-              <p>Completed · certificate issued</p>
-            </div>
-            <span class="status-flag is-done">Completed</span>
-          </li>
-          <li>
-            <span class="status-year">Now</span>
-            <div class="status-body">
-              <h4>Edexcel Pearson AS Level</h4>
-              <p>In progress · current focus</p>
-            </div>
-            <span class="status-flag is-live">Ongoing</span>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────── HOBBIES ─────────────────────────── -->
-  <section class="section section-alt" id="hobbies">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="num">04</span> Hobbies</p>
-        <h2>What I do with the rest of the day.</h2>
-      </div>
-
-      <div class="hobby-grid">
-        <article class="hobby reveal">
-          <span class="hobby-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9.5h4M8 7.5v4M15.5 9.5h.01M18 11.5h.01" />
-              <rect x="2.5" y="5.5" width="19" height="13" rx="4.5" />
-            </svg>
-          </span>
-          <h3>Gaming</h3>
-          <p>Strategy, shooters and the occasional long single-player story. Games taught me systems thinking before any course did.</p>
-        </article>
-
-        <article class="hobby reveal">
-          <span class="hobby-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
-              <circle cx="12" cy="12" r="4.2" />
-            </svg>
-          </span>
-          <h3>Learning new skills</h3>
-          <p>Small, daily reps — a tutorial, a problem set, a broken thing worth fixing. I like the compounding more than the sprint.</p>
-        </article>
-
-        <article class="hobby reveal">
-          <span class="hobby-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 5.5h9a3 3 0 0 1 3 3V19a2.5 2.5 0 0 0-2.5-2H4z" />
-              <path d="M20 5.5h-2.5a2 2 0 0 0-2 2V19" />
-            </svg>
-          </span>
-          <h3>Following the era</h3>
-          <p>New runtimes, new models, new hardware. Keeping an eye on what's actually moving the field and what's just noise.</p>
-        </article>
-
-        <article class="hobby reveal">
-          <span class="hobby-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 17.5 4 13l4-4.5M16 7.5l4 4.5-4 4.5M13.5 5l-3 14" />
-            </svg>
-          </span>
-          <h3>Building things</h3>
-          <p>Little tools, pages and experiments — this portfolio is one of them.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────── CONTACT ─────────────────────────── -->
-  <section class="section contact theme-light" id="contact">
-    <div class="container">
-      <div class="contact-inner reveal">
-        <p class="eyebrow">Contact</p>
-        <h2>If you've read this far,<br />let's talk.</h2>
-        <p class="section-sub">
-          I'm open to internships, junior roles and any project where I can learn something real.
-        </p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" type="button" id="composerOpen" aria-haspopup="dialog">Email me</button>
-        </div>
-        <p class="contact-mail">
-          <a href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a>
-        </p>
-      </div>
+  <!-- ═══════════════════════════ ABOUT — the laptop ══════════════════════════ -->
+  <section
+    class="scene scene--about"
+    id="scene-about"
+    data-scene="about"
+    aria-labelledby="about-title">
+    <div class="scene-bg bg-desk" aria-hidden="true">
+      <div class="room-glow"></div>
+      <div class="desk-lip"></div>
+      <div class="grain"></div>
     </div>
 
-    <!-- the composer is summoned from "Email me"; a modal dialog keeps it
-         in the top layer, so the page behind it never scrolls -->
-    <dialog class="composer-dialog" id="composerDialog" aria-labelledby="composerTitle">
-      <div class="composer-shell">
-
-        <form class="composer" id="composerForm" novalidate>
-          <div class="composer-head">
-            <p class="eyebrow">Message</p>
-            <h2 id="composerTitle">Write to Tahmeed.</h2>
-            <p class="composer-lede">
-              Written here, sent from your own mailbox — so it reaches me and stays in your Sent folder.
-            </p>
-            <p class="composer-note" id="composerFormatNote">
-              Formatting does not travel with the mail link. Bold, italics, size and highlight are
-              copied to your clipboard, so after the message opens in your mail app, select it and
-              paste (Ctrl+A, then Ctrl+V) before you press Send — otherwise I receive the plain text.
-            </p>
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="composerEmail">
-              Your email <span class="req" aria-hidden="true">*</span>
-            </label>
-            <input
-              class="field-input"
-              id="composerEmail"
-              name="email"
-              type="email"
-              inputmode="email"
-              autocomplete="email"
-              spellcheck="false"
-              placeholder="you@example.com"
-              aria-describedby="composerEmailError"
-              required />
-            <p class="field-error" id="composerEmailError" role="alert" hidden>
-              That address looks incomplete — please check it.
-            </p>
-          </div>
-
-          <div class="field">
-            <p class="field-label" id="composerBodyLabel">
-              Message <span class="req" aria-hidden="true">*</span>
-            </p>
-
-            <div class="editor">
-              <div
-                class="editor-toolbar"
-                id="composerToolbar"
-                role="toolbar"
-                aria-label="Text formatting"
-                aria-controls="composerBody">
-                <button class="tool tool-strong" type="button" data-cmd="bold" aria-label="Bold" aria-pressed="false" title="Bold">B</button>
-                <button class="tool tool-em" type="button" data-cmd="italic" aria-label="Italic" aria-pressed="false" title="Italic">I</button>
-                <span class="tool-sep" aria-hidden="true"></span>
-                <button class="tool" type="button" data-size="2" aria-label="Smaller text" title="Smaller text">A−</button>
-                <button class="tool" type="button" data-size="3" aria-label="Normal text" title="Normal text">A</button>
-                <button class="tool" type="button" data-size="5" aria-label="Larger text" title="Larger text">A+</button>
-                <span class="tool-sep" aria-hidden="true"></span>
-                <button class="tool tool-mark" type="button" data-cmd="hiliteColor" data-color="#ffe08a" aria-label="Highlight" aria-pressed="false" title="Highlight">Highlight</button>
+    <div class="scene-body">
+      <div class="container scene-inner">
+        <div class="laptop laptop--about">
+          <div class="laptop-lid">
+            <div class="laptop-screen">
+              <div class="screen-bar" aria-hidden="true">
+                <span class="screen-dots"><i></i><i></i><i></i></span>
+                <span class="screen-tab">About me — gravityking.info</span>
               </div>
+              <div class="screen-page">
+                <p class="eyebrow"><span class="num">01</span> About me</p>
+                <h2 id="about-title" tabindex="-1">The short version,<br />and the honest one.</h2>
 
-              <div
-                class="editor-body"
-                id="composerBody"
-                contenteditable="true"
-                role="textbox"
-                aria-multiline="true"
-                aria-labelledby="composerBodyLabel"
-                data-placeholder="What would you like to say?"></div>
+                <div class="about-grid">
+                  <div class="about-body">
+                    <p class="lead">
+                      I am just an ordinary person from Bangladesh who is interested in Tech and Coding.
+                    </p>
+                    <p>
+                      I like to play games, learn new skills within my time frame of the day, and check out
+                      what is the latest in the era — and that's all about me.
+                    </p>
+                    <p>
+                      If you are interested, check out my qualifications. Perhaps, take a chance to understand
+                      me and hire me?
+                    </p>
+                  </div>
+
+                  <dl class="facts">
+                    <div class="fact">
+                      <dt>Name</dt>
+                      <dd>Mohammad Tahmeed Ryan</dd>
+                    </div>
+                    <div class="fact">
+                      <dt>Age</dt>
+                      <dd>19</dd>
+                    </div>
+                    <div class="fact">
+                      <dt>Based in</dt>
+                      <dd>Bangladesh</dd>
+                    </div>
+                    <div class="fact">
+                      <dt>Focus</dt>
+                      <dd>Technology &amp; self-taught development</dd>
+                    </div>
+                    <div class="fact">
+                      <dt>Email</dt>
+                      <dd><a class="fact-link" href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a></dd>
+                    </div>
+                    <div class="fact">
+                      <dt>Currently</dt>
+                      <dd>Open to opportunities</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
             </div>
+          </div>
+          <div class="laptop-base" aria-hidden="true"><span class="laptop-notch"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <p class="field-foot" id="composerFoot">
-              <span><span id="composerCount">0</span> of 15 words</span>
-              <span>15 words minimum to send</span>
-            </p>
+  <!-- ═══════════════════ QUALIFICATIONS — url, close, papers ══════════════════ -->
+  <section
+    class="scene scene--qual"
+    id="scene-qualifications"
+    data-scene="qualifications"
+    aria-labelledby="qual-title">
+    <div class="scene-bg bg-desk bg-desk--deep" aria-hidden="true">
+      <div class="room-glow"></div>
+      <div class="desk-lip"></div>
+      <div class="grain"></div>
+    </div>
+
+    <div class="scene-body">
+      <div class="container scene-inner">
+        <div class="scene-head">
+          <p class="eyebrow"><span class="num">02</span> Qualifications</p>
+          <h2 id="qual-title" tabindex="-1">Certificates, as proof.</h2>
+          <p class="section-sub">
+            Every claim on this page is backed by a document. Open any card to read the
+            original certificate.
+          </p>
+
+          <nav class="subtabs" aria-label="Qualifications">
+            <a class="subtab is-active" href="/qualifications" data-route data-tab="certificates" aria-current="true">Certificates</a>
+            <a class="subtab" href="/skills" data-route data-tab="skills">Skills</a>
+          </nav>
+        </div>
+
+        <div class="qual-stage">
+          <div class="laptop laptop--qual" aria-hidden="true">
+            <div class="laptop-lid">
+              <div class="laptop-screen">
+                <div class="browser">
+                  <div class="browser-bar">
+                    <span class="screen-dots"><i></i><i></i><i></i></span>
+                    <span class="urlbar">
+                      <span class="url-lock" aria-hidden="true"></span>
+                      <span class="url-text"><span id="urlText"></span><span class="url-caret" aria-hidden="true"></span></span>
+                    </span>
+                    <span class="browser-menu" aria-hidden="true"></span>
+                  </div>
+                  <div class="browser-view">
+                    <div class="browser-page">
+                      <span class="browser-num">02</span>
+                      <span class="browser-heading">Qualifications</span>
+                      <span class="skeleton w-84"></span>
+                      <span class="skeleton w-62"></span>
+                      <span class="skeleton w-72"></span>
+                      <span class="skeleton w-40"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base" aria-hidden="true"><span class="laptop-notch"></span></div>
           </div>
 
-          <div class="composer-actions">
-            <button class="cbtn cbtn-cancel" type="button" id="composerCancel">Cancel</button>
-            <button class="cbtn cbtn-send" type="submit" id="composerSend" disabled>Send</button>
-          </div>
-        </form>
+          <div class="papers" id="papers">
+            <article class="paper paper--note" style="--tilt: 0.7deg; --i: 2">
+              <span class="paper-tape" aria-hidden="true"></span>
+              <p class="paper-kicker">More certifications coming soon..</p>
+              <p class="paper-sub">
+                I'm new to AI in Python, so I'm learning it in the open. A DeepLearning.AI course is
+                underway right now — its certificate will land here the moment it's finished.
+              </p>
+              <a
+                class="teaser-card"
+                href="https://coursera.org/share/16f422f52984107839496d2222b3b129"
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="ChatGPT Prompt Engineering for Developers on Coursera (opens in a new tab)">
+                <img
+                  class="teaser-banner"
+                  src="assets/certs/teaser-chatgpt-prompt-engineering.webp"
+                  alt="DeepLearning.AI course card: ChatGPT Prompt Engineering for Developers"
+                  width="811" height="92" loading="lazy" decoding="async" />
+                <div class="teaser-body">
+                  <p class="teaser-name">ChatGPT Prompt Engineering for Developers</p>
+                  <span class="teaser-badge">Starting soon</span>
+                  <p class="teaser-desc">Prompting that holds up in real code — clear instructions, reviewable output.</p>
+                  <span class="teaser-link">View on Coursera ↗</span>
+                </div>
+              </a>
+            </article>
 
-        <div class="composer-confirm" id="composerConfirm" hidden>
-          <p class="eyebrow">Discard</p>
-          <h3>Delete this message?</h3>
-          <p class="composer-lede">Whatever you have written will be lost. This cannot be undone.</p>
-          <div class="composer-actions">
-            <button class="cbtn cbtn-return" type="button" id="confirmReturn">Return</button>
-            <button class="cbtn cbtn-sure" type="button" id="confirmSure">I am sure</button>
+            <article class="paper paper--skills" id="skillsPaper" style="--tilt: -0.8deg; --i: 3" hidden>
+              <span class="paper-clip" aria-hidden="true"></span>
+              <p class="paper-kicker">Under qualifications</p>
+              <h3 class="hand-title">Skills</h3>
+              <ul class="skills-list">
+                <li><span class="hand-mark" aria-hidden="true">01</span> 5 years of Experience in Python</li>
+                <li><span class="hand-mark" aria-hidden="true">02</span> Website Building using WordPress</li>
+                <li><span class="hand-mark" aria-hidden="true">03</span> Basics of C programming</li>
+              </ul>
+              <p class="paper-foot">Written as they are, no inflation.</p>
+            </article>
           </div>
         </div>
 
-        <div class="composer-done" id="composerDone" hidden>
-          <p class="eyebrow">Ready to send</p>
-          <h3>Your message is written.</h3>
-          <p class="composer-lede" id="composerDoneNote"></p>
-          <p class="composer-address">
+        <p class="cert-note">
+          Certificates are issued by the organisations named on each document. Each card opens the original file in a new tab.
+        </p>
+      </div>
+    </div>
+
+    <button class="skip-intro" id="skipIntro" type="button" hidden>Skip</button>
+  </section>
+
+  <!-- ═════════════════ ACADEMIC — tablet, pen, maths notebook ═════════════════ -->
+  <section
+    class="scene scene--academic"
+    id="scene-academic"
+    data-scene="academic"
+    aria-labelledby="academic-title">
+    <div class="scene-bg bg-desk bg-desk--night" aria-hidden="true">
+      <div class="room-glow"></div>
+      <div class="desk-lip"></div>
+      <div class="grain"></div>
+    </div>
+
+    <div class="scene-body">
+      <div class="container scene-inner">
+        <div class="scene-head">
+          <p class="eyebrow"><span class="num">03</span> Current academic status</p>
+          <h2 id="academic-title" tabindex="-1">Where I am right now.</h2>
+          <p class="section-sub">
+            Two Pearson Edexcel qualifications — one finished, one in progress.
+          </p>
+        </div>
+
+        <div class="academic-desk">
+          <div class="notebook" aria-hidden="true">
+            <div class="notebook-page">
+              <p class="notebook-title">Algebra — revision</p>
+              <p class="eq">x² + y² = r²</p>
+              <p class="eq">ax² + bx + c = 0</p>
+              <p class="eq">x = (−b ± √(b² − 4ac)) / 2a</p>
+              <p class="eq eq--aside">∫₀¹ x² dx = ⅓</p>
+              <p class="eq">sin²θ + cos²θ = 1</p>
+              <span class="notebook-margin" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="tablet">
+            <div class="tablet-bezel">
+              <span class="tablet-camera" aria-hidden="true"></span>
+              <div class="tablet-screen">
+                <div class="status-head">
+                  <span class="badge"><span class="pulse" aria-hidden="true"></span> Ongoing</span>
+                  <h3>Edexcel Pearson AS Level</h3>
+                  <p class="status-institution">Pearson Edexcel · Bangladesh</p>
+                  <p class="status-note">
+                    O' Level completed in 2025. AS Level is where the work is right now.
+                  </p>
+                </div>
+
+                <ol class="status-list">
+                  <li>
+                    <span class="status-year">2025</span>
+                    <div class="status-body">
+                      <h4>Edexcel Pearson O' Level</h4>
+                      <p>Completed · certificate issued</p>
+                    </div>
+                    <span class="status-flag is-done">Completed</span>
+                  </li>
+                  <li>
+                    <span class="status-year">Now</span>
+                    <div class="status-body">
+                      <h4>Edexcel Pearson AS Level</h4>
+                      <p>In progress · current focus</p>
+                    </div>
+                    <span class="status-flag is-live">Ongoing</span>
+                  </li>
+                </ol>
+              </div>
+              <span class="tablet-home" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="stylus" aria-hidden="true">
+            <span class="stylus-tip"></span>
+            <span class="stylus-body"></span>
+            <span class="stylus-clip"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ CONTACT — desk, lamp, paper, quill ══════════════════ -->
+  <section
+    class="scene scene--contact"
+    id="scene-contact"
+    data-scene="contact"
+    aria-labelledby="contact-title">
+    <div class="scene-bg bg-desk bg-desk--lamp" aria-hidden="true">
+      <div class="lamp" >
+        <span class="lamp-shade"></span>
+        <span class="lamp-stem"></span>
+        <span class="lamp-base"></span>
+      </div>
+      <div class="lamp-pool"></div>
+      <div class="desk-lip"></div>
+      <div class="grain"></div>
+    </div>
+
+    <div class="scene-body">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title" tabindex="-1">If you've read this far,<br />let's talk.</h2>
+          <p class="section-sub">
+            I'm open to internships, junior roles and any project where I can learn something real.
+          </p>
+          <div class="home-actions">
+            <button class="btn btn-primary" type="button" id="composerOpen" aria-expanded="false" aria-controls="letter">Email me</button>
+          </div>
+          <p class="contact-mail">
             <a href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a>
           </p>
-          <div class="composer-actions">
-            <button class="cbtn cbtn-return" type="button" id="doneCopy">Copy message</button>
-            <button class="cbtn cbtn-send" type="button" id="doneClose">Close</button>
+        </div>
+
+        <div class="letter-wrap">
+          <div class="quill" aria-hidden="true">
+            <svg viewBox="0 0 96 168" focusable="false">
+              <path class="quill-vane" d="M84 8C48 14 20 46 12 88c-3 15-2 28 2 37 13-10 29-16 42-28C82 74 88 42 84 8Z"/>
+              <path class="quill-rib" d="M14 125C27 88 46 56 74 26"/>
+              <path class="quill-nib" d="M14 125c-3 9-6 17-10 25 8-4 16-8 24-12"/>
+            </svg>
+            <span class="inkwell"><span class="ink"></span></span>
+          </div>
+
+          <div class="letter" id="letter">
+            <div class="letter-blank" id="letterBlank">
+              <p class="letterhead">M. T. R.</p>
+              <span class="letter-rule" aria-hidden="true"></span>
+              <span class="letter-rule" aria-hidden="true"></span>
+              <span class="letter-rule" aria-hidden="true"></span>
+              <p class="letter-hint">a blank page, waiting</p>
+            </div>
+
+            <form class="composer" id="composerForm" novalidate hidden>
+              <div class="composer-head">
+                <p class="eyebrow">Message</p>
+                <h2 id="composerTitle">Write to Tahmeed.</h2>
+                <p class="composer-lede">
+                  Written here, sent from your own mailbox — so it reaches me and stays in your Sent folder.
+                </p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="composerEmail">
+                  Your email <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="field-input"
+                  id="composerEmail"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  spellcheck="false"
+                  placeholder="you@example.com"
+                  aria-describedby="composerEmailError"
+                  required />
+                <p class="field-error" id="composerEmailError" role="alert" hidden>
+                  That address looks incomplete — please check it.
+                </p>
+              </div>
+
+              <div class="field">
+                <p class="field-label" id="composerBodyLabel">
+                  Message <span class="req" aria-hidden="true">*</span>
+                </p>
+
+                <div class="editor">
+                  <div
+                    class="editor-toolbar"
+                    id="composerToolbar"
+                    role="toolbar"
+                    aria-label="Text formatting"
+                    aria-controls="composerBody">
+                    <button class="tool tool-strong" type="button" data-cmd="bold" aria-label="Bold" aria-pressed="false" title="Bold">B</button>
+                    <button class="tool tool-em" type="button" data-cmd="italic" aria-label="Italic" aria-pressed="false" title="Italic">I</button>
+                    <span class="tool-sep" aria-hidden="true"></span>
+                    <button class="tool" type="button" data-size="2" aria-label="Smaller text" title="Smaller text">A−</button>
+                    <button class="tool" type="button" data-size="3" aria-label="Normal text" title="Normal text">A</button>
+                    <button class="tool" type="button" data-size="5" aria-label="Larger text" title="Larger text">A+</button>
+                    <span class="tool-sep" aria-hidden="true"></span>
+                    <button class="tool tool-mark" type="button" data-cmd="hiliteColor" data-color="#ffe08a" aria-label="Highlight" aria-pressed="false" title="Highlight">Highlight</button>
+                  </div>
+
+                  <div
+                    class="editor-body"
+                    id="composerBody"
+                    contenteditable="true"
+                    role="textbox"
+                    aria-multiline="true"
+                    aria-labelledby="composerBodyLabel"
+                    data-placeholder="What would you like to say?"></div>
+                </div>
+
+                <p class="field-foot" id="composerFoot">
+                  <span><span id="composerCount">0</span> of 15 words</span>
+                  <span>15 words minimum to send</span>
+                </p>
+              </div>
+
+              <div class="composer-actions">
+                <button class="cbtn cbtn-cancel" type="button" id="composerCancel">Cancel</button>
+                <button class="cbtn cbtn-send" type="submit" id="composerSend" disabled>Send</button>
+              </div>
+            </form>
+
+            <div class="composer-confirm" id="composerConfirm" hidden>
+              <p class="eyebrow">Discard</p>
+              <h3>Delete this message?</h3>
+              <p class="composer-lede">Whatever you have written will be lost. This cannot be undone.</p>
+              <div class="composer-actions">
+                <button class="cbtn cbtn-return" type="button" id="confirmReturn">Return</button>
+                <button class="cbtn cbtn-sure" type="button" id="confirmSure">I am sure</button>
+              </div>
+            </div>
+
+            <div class="composer-done" id="composerDone" hidden>
+              <p class="eyebrow">Ready to send</p>
+              <h3>Your message is written.</h3>
+              <p class="composer-lede" id="composerDoneNote"></p>
+              <p class="composer-address">
+                <a href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a>
+              </p>
+              <div class="composer-actions">
+                <button class="cbtn cbtn-return" type="button" id="doneCopy">Copy message</button>
+                <button class="cbtn cbtn-send" type="button" id="doneClose">Close</button>
+              </div>
+            </div>
+
+            <button class="letter-close" id="composerClose" type="button" aria-label="Close the letter" hidden>×</button>
           </div>
         </div>
 
+        <footer class="site-footer">
+          <div class="footer-inner">
+            <p>© <span id="year">2026</span> Mohammad Tahmeed Ryan</p>
+            <p class="footer-right">
+              <a href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a>
+            </p>
+          </div>
+        </footer>
       </div>
-    </dialog>
+    </div>
   </section>
 
 </main>
-
-<footer class="site-footer theme-light">
-  <div class="container footer-inner">
-    <p>© <span id="year">2026</span> Mohammad Tahmeed Ryan</p>
-    <p class="footer-right">
-      <a href="mailto:tahmeedryan@gravityking.info">tahmeedryan@gravityking.info</a>
-    </p>
-  </div>
-</footer>
 
 <script src="assets/certificates.js"></script>
 <script src="assets/main.js"></script>

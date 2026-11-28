@@ -6,6 +6,9 @@
 <title>Page not found — Mohammad Tahmeed Ryan</title>
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#070605" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Karla:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
   html { background: #070605; }
   body {
@@ -14,9 +17,11 @@
     display: grid;
     place-items: center;
     padding: 40px 22px;
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: #fbf7f2;
+    font-family: "Karla", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: #f7f1e8;
     -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #151320 0%, #0a0910 40%, #050508 74%, #020203 100%);
   }
   .wrap { width: 100%; max-width: 520px; }
   .eyebrow {
@@ -24,35 +29,36 @@
     font-size: 0.66rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(251, 247, 242, 0.5);
+    color: rgba(247, 241, 232, 0.5);
   }
   h1 {
     margin: 0;
-    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
     font-weight: 400;
     font-size: clamp(2rem, 7vw, 2.6rem);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
   .lede {
     margin: 16px 0 28px;
     font-size: 0.95rem;
     font-weight: 300;
     line-height: 1.65;
-    color: rgba(251, 247, 242, 0.68);
+    color: rgba(247, 241, 232, 0.68);
   }
-  nav { display: grid; border-top: 1px solid rgba(251, 247, 242, 0.12); }
+  nav { display: grid; border-top: 1px solid rgba(247, 241, 232, 0.12); }
   nav a {
     padding: 13px 2px;
-    border-bottom: 1px solid rgba(251, 247, 242, 0.12);
+    border-bottom: 1px solid rgba(247, 241, 232, 0.12);
     font-size: 0.86rem;
-    color: #f3c3ab;
+    color: #eec2a2;
     text-decoration: none;
     transition: color 0.2s ease, padding-left 0.2s ease;
   }
   nav a:hover,
-  nav a:focus-visible { color: #fbf7f2; padding-left: 8px; }
-  nav a span { color: rgba(251, 247, 242, 0.35); }
+  nav a:focus-visible { color: #f7f1e8; padding-left: 8px; }
+  nav a span { color: rgba(247, 241, 232, 0.35); }
+  nav a.sub { padding-left: 22px; font-size: 0.8rem; }
 </style>
 </head>
 <body>
@@ -62,14 +68,14 @@
     <p class="lede">
       The address you opened isn't part of this portfolio — it may have been
       mistyped or moved. The whole site is one page, so here is a shortcut to
-      each section.
+      each scene.
     </p>
     <nav aria-label="Sections">
-      <a href="/">Home <span>· top of the page</span></a>
+      <a href="/">Home <span>· the eclipse</span></a>
       <a href="/about">About me <span>· 01</span></a>
       <a href="/qualifications">Qualifications <span>· 02</span></a>
+      <a class="sub" href="/skills">Skills <span>· under qualifications</span></a>
       <a href="/academic">Academic <span>· 03</span></a>
-      <a href="/hobbies">Hobbies <span>· 04</span></a>
       <a href="/contact">Contact</a>
     </nav>
   </div>

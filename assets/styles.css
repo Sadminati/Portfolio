@@ -182,8 +182,8 @@ p { margin: 0; }
 
 .scrim--hero {
   background:
-    linear-gradient(100deg, rgba(4, 4, 6, 0.9) 0%, rgba(4, 4, 6, 0.8) 30%, rgba(4, 4, 6, 0.3) 62%, rgba(4, 4, 6, 0.12) 100%),
-    linear-gradient(180deg, rgba(4, 4, 6, 0.5) 0%, rgba(4, 4, 6, 0.02) 34%, rgba(4, 4, 6, 0.55) 100%);
+    linear-gradient(100deg, rgba(4, 4, 6, 0.9) 0%, rgba(4, 4, 6, 0.82) 30%, rgba(4, 4, 6, 0.34) 62%, rgba(4, 4, 6, 0.14) 100%),
+    linear-gradient(180deg, rgba(4, 4, 6, 0.46) 0%, rgba(4, 4, 6, 0.02) 32%, rgba(4, 4, 6, 0.58) 100%);
 }
 
 .scrim--left {
@@ -463,10 +463,10 @@ p { margin: 0; }
   left: 0;
   right: 0;
   width: 100%;
-  height: 62%;
+  height: 58%;
   object-position: 50% 74%;
-  opacity: 0.7;
-  filter: brightness(0.72) saturate(0.82) contrast(1.06);
+  opacity: 0.72;
+  filter: brightness(0.76) saturate(0.84) contrast(1.05);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 24%, #000 66%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 24%, #000 66%);
 }
@@ -474,9 +474,9 @@ p { margin: 0; }
 /* the real corona, screened onto the black so only its light shows */
 .bg-eclipse {
   inset: auto;
-  top: 46%;
-  right: -7%;
-  width: min(64vw, 1000px);
+  top: 49%;
+  right: -6%;
+  width: min(62vw, 960px);
   height: auto;
   object-fit: contain;
   opacity: 0.9;
@@ -504,6 +504,7 @@ p { margin: 0; }
   font-weight: 300;
   font-size: clamp(0.98rem, 1.4vw, 1.06rem);
   line-height: 1.7;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .home-meta {
@@ -515,7 +516,8 @@ p { margin: 0; }
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: rgba(246, 241, 233, 0.66);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
 .home-actions {
@@ -531,7 +533,8 @@ p { margin: 0; }
   font-size: 0.64rem;
   line-height: 1.7;
   letter-spacing: 0.015em;
-  color: rgba(246, 241, 233, 0.5);
+  color: rgba(246, 241, 233, 0.62);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
 }
 
 .credit a {
@@ -838,6 +841,17 @@ p { margin: 0; }
 .skeleton.w-62 { width: 62%; }
 .skeleton.w-40 { width: 40%; }
 
+/* the camera pushes in on the desk as the address is typed, the way the
+   demo glides toward the laptop screen */
+@keyframes qual-dolly {
+  from { transform: scale(1.09) translateY(1.1%); }
+  to { transform: scale(1) translateY(0); }
+}
+
+.js .scene--qual.is-active .bg-photo {
+  animation: qual-dolly 2.8s var(--ease) both;
+}
+
 .scene--qual .browser-page > * { animation: page-load 0.8s var(--ease) both; }
 .scene--qual .browser-heading { animation-delay: 0.12s; }
 .scene--qual .skeleton:nth-of-type(1) { animation-delay: 0.2s; }
@@ -877,6 +891,14 @@ p { margin: 0; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(14px, 1.8vw, 22px);
   align-items: start;
+  /* the cards stay paper-sized on a wide screen instead of swelling
+     until the whole document has to be scrolled */
+  max-width: 880px;
+}
+
+@media (min-width: 1080px) {
+  /* three documents on one desk: the certificates and the note */
+  .papers { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1080px; }
 }
 
 .paper {
@@ -1407,6 +1429,7 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
   --accent: #9a2f1d;
   --accent-soft: rgba(154, 47, 29, 0.09);
 }
+
 
 .js .scene--contact .letter {
   opacity: 0;

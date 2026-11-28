@@ -358,7 +358,8 @@
     var papers = document.getElementById("papers");
     if (!body || !papers || reduceMotion) return;
     if (window.innerWidth < 900) return; // stacked layout: the reader scrolls
-    if (body.scrollHeight <= body.clientHeight + 40) return;
+    // only lean in when the documents really run past the fold
+    if (body.scrollHeight <= body.clientHeight + 120) return;
     window.setTimeout(function () {
       if (!scene.classList.contains("is-active")) return;
       if (body.scrollTop > 24) return;

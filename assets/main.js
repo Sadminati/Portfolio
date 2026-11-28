@@ -331,7 +331,6 @@
   var QUAL_URL = "gravityking.info/qualifications";
   var qualTimers = [];
   var qualTyping = null;
-  var qualPlayed = false;
 
   function later(fn, ms) {
     qualTimers.push(window.setTimeout(fn, ms));
@@ -377,7 +376,6 @@
     scene.classList.add("q-open", "q-placed", "q-done");
     var skip = document.getElementById("skipIntro");
     if (skip) skip.hidden = true;
-    qualPlayed = true;
   }
 
   function playQualSequence() {
@@ -387,7 +385,8 @@
     clearQualTimers();
     var url = document.getElementById("urlText");
     var skip = document.getElementById("skipIntro");
-    var fast = reduceMotion || qualPlayed;
+    // the sequence runs on every arrival, unless the reader asked for less motion
+    var fast = reduceMotion;
 
     scene.classList.remove("q-open", "q-typing", "q-zoomed", "q-closing", "q-placed", "q-done");
 
@@ -395,12 +394,10 @@
     if (skip) skip.hidden = fast;
 
     if (fast) {
-      qualPlayed = true;
       scene.classList.add("q-open", "q-placed", "q-done");
       return;
     }
 
-    qualPlayed = true;
     scene.classList.add("q-open", "q-typing");
 
     var i = 0;
@@ -465,6 +462,11 @@
     if (sameScene && route.scene === "qualifications" && route.tab === "skills") {
       // clicking the tab you are already on still shows the paper
       revealSkills();
+    }
+
+    if (sameScene && route.scene === "qualifications" && route.tab !== "skills") {
+      // clicking Qualifications while already here sets the papers down again
+      playQualSequence();
     }
   }
 

@@ -182,9 +182,9 @@ p { margin: 0; }
   to { transform: scale(1); }
 }
 
-.js .scene.is-active .scene-body { animation: scene-body-in-down 0.9s var(--ease) 0.12s both; }
-.js .scene.is-active .scene-bg { animation: scene-photo-settle 1.6s var(--ease) both; }
-.js .scene.is-leaving .scene-body { animation: scene-body-out-down 0.62s var(--ease) both; }
+.js .scene.is-active .scene-body { animation: scene-body-in-down 1.05s var(--ease) 0.1s both; }
+.js .scene.is-active .scene-bg { animation: scene-photo-settle 1.9s var(--ease) both; }
+.js .scene.is-leaving .scene-body { animation: scene-body-out-down 0.7s var(--ease) both; }
 
 .stage[data-dir="up"] .scene.is-active .scene-body { animation-name: scene-body-in-up; }
 .stage[data-dir="up"] .scene.is-leaving .scene-body { animation-name: scene-body-out-up; }

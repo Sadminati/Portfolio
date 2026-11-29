@@ -933,19 +933,36 @@
     sync();
   }
 
-  /* ── scrolling from one section to the next ─────────────────────────── */
+  /* ── moving between sections ─────────────────────────────────────────── */
 
-  /* Every section keeps its own scroll. Once it sits at its edge, another
-     turn of the wheel or a swipe carries you to the next section, so the site
-     can be read straight down instead of only through the nav. */
+  /* Each section keeps its own scroll, and reaching an end never hands you on
+     by itself: the edge has to be held for a moment, and then pushed through
+     with a real gesture, so a stray notch of the wheel or a nervous trackpad
+     twitch leaves you exactly where you were. A deliberate push carries you
+     to the next section, which slides in under the same motion. */
   function setupGlide() {
     var stage = document.getElementById("stage");
     if (!stage || reduceMotion) return;
 
-    var LOCK = 1100; // no second jump while the slide is still moving
-    var PUSH = 42;
+    var GAP = 160; // ms between wheel events that still reads as one gesture
+    var HOLD = 320; // ms of continuous pushing before a handoff can happen
+    var PUSH = 200; // ...and the travel that has to come with it
+    var LOCK = 1500; // ms after a handoff before another is allowed
+    var SWIPE = 140; // px of touch travel that counts as deliberate
+    var AXIS = 1.8; // a swipe must be this much more vertical than sideways
+
     var lockedUntil = 0;
+    var pushStart = 0;
+    var lastEvent = 0;
     var acc = 0;
+    var lastSign = 0;
+
+    function resetMotion() {
+      pushStart = 0;
+      lastEvent = 0;
+      acc = 0;
+      lastSign = 0;
+    }
 
     function edgesOf(body) {
       return {
@@ -960,27 +977,37 @@
       var next = SCENE_ORDER[sceneIndex(name) + delta];
       if (!next) return;
       lockedUntil = Date.now() + LOCK;
-      acc = 0;
+      resetMotion();
       navigate(SCENE_PATHS[next], { push: true });
     }
 
     window.addEventListener(
       "wheel",
       function (event) {
-        if (event.ctrlKey || Date.now() < lockedUntil) return;
+        if (event.ctrlKey) return;
+        var now = Date.now();
+        if (now < lockedUntil) return;
+
         var body = sceneBody(currentScene);
         if (!body) return;
-        var edges = edgesOf(body);
 
-        if (event.deltaY > 0) {
-          if (!edges.bottom) { acc = 0; return; }
-          acc += event.deltaY;
-          if (acc >= PUSH) glide(1);
-        } else if (event.deltaY < 0) {
-          if (!edges.top) { acc = 0; return; }
-          acc += event.deltaY;
-          if (acc <= -PUSH) glide(-1);
+        var edges = edgesOf(body);
+        var down = event.deltaY > 0;
+        var atEdge = down ? edges.bottom : edges.top;
+        if (!atEdge) { resetMotion(); return; }
+
+        // one event is never enough: a handoff needs a push that goes on
+        var sign = down ? 1 : -1;
+        if (sign !== lastSign || now - lastEvent > GAP) {
+          lastSign = sign;
+          pushStart = now;
+          acc = 0;
         }
+        lastEvent = now;
+        acc += Math.abs(event.deltaY);
+
+        if (now - pushStart < HOLD || acc < PUSH) return;
+        glide(sign);
       },
       { passive: true }
     );
@@ -1013,7 +1040,8 @@
         if (!touch) return;
         var dx = startX - touch.clientX;
         var dy = startY - touch.clientY;
-        if (Math.abs(dy) < 70 || Math.abs(dy) < Math.abs(dx) * 1.5) return;
+        // a short drag is a scroll, not a request for the next section
+        if (Math.abs(dy) < SWIPE || Math.abs(dy) < Math.abs(dx) * AXIS) return;
         var body = sceneBody(currentScene);
         if (!body) return;
         var edges = edgesOf(body);

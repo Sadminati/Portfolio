@@ -123,10 +123,13 @@ API; the same file opens the right scene when a path is visited directly.
 `/skills` is the Skills paper under Qualifications — a second paper that slides
 in beside the certificates. It is deliberately not a separate nav item.
 
-The sections also read as one scroll: a section keeps its own scroll, and once
-it sits at its end, another turn of the wheel or a swipe carries you into the
-next one (the same order as the nav), with the new section gliding into place.
-Reduced-motion readers get the sections without the movement.
+The sections also read as one scroll, but the handoff is deliberately hard to
+trigger by accident: a section keeps its own scroll, and only once it has been
+sitting at its end for a moment does a real push — about 220px of wheel travel,
+or a 140px vertical swipe — carry you into the next one (the same order as the
+nav). The new section glides in under the same motion, and nothing hands over
+for 1.5s afterwards so one gesture cannot skip two sections. Reduced-motion
+readers get the sections without the movement or the handoff.
 
 On Vercel, `vercel.json` rewrites those paths to `index.html`, so a direct visit
 or a refresh on `/about` just works. `/hobbies` still rewrites too and lands on

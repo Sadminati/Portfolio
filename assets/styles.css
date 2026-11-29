@@ -772,9 +772,11 @@ p { margin: 0; }
   will-change: transform;
 }
 
+/* open: settle flat, then breathe a hair — a display that is switched on */
 .js .scene--about.is-lit .window {
   opacity: 1;
   transform: translateY(0) rotateX(0deg) scale(1);
+  animation: screen-hover 8s ease-in-out 3s infinite;
 }
 
 /* the lid's edge, catching the light */
@@ -824,11 +826,6 @@ p { margin: 0; }
   0% { opacity: 0; transform: translateX(-55%); }
   18% { opacity: 1; }
   100% { opacity: 0; transform: translateX(55%); }
-}
-
-/* open, the screen breathes a hair — a display that is switched on */
-.js .scene--about.is-lit .window {
-  animation: screen-hover 8s ease-in-out 3s infinite;
 }
 
 @keyframes screen-hover {
@@ -2022,17 +2019,13 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
 
   /* the copy owns the top of a phone frame, so the corona sits in the empty
      desk below it — clear enough to read as an eclipse, never under the type */
+  /* position comes from the 760px block below; only the extras live here */
   .bg-eclipse {
     top: auto;
-    bottom: -1%;
-    right: -14vw;
-    width: 104vw;
     translate: 0 0;
     opacity: 0.92;
     filter: contrast(1.12) brightness(1.04) saturate(0.9);
   }
-
-  .js .scene--home.is-lit .bg-eclipse { opacity: 0.92; }
 
   .bg-earth { height: 42%; opacity: 0.32; }
 
@@ -2052,9 +2045,17 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
 @media (max-width: 760px) {
   :root { --header-h: 58px; }
 
-  .bg-eclipse { bottom: -1%; right: -14vw; width: 104vw; }
+  .bg-eclipse { bottom: 2%; right: -14vw; width: 104vw; }
 
   .js .scene--home.is-lit .bg-eclipse { opacity: 0.92; }
+
+  /* the type owns the top of a phone frame and the corona owns the bottom, so
+     the hero scrim follows that instead of dimming both */
+  .scrim--hero {
+    background:
+      linear-gradient(180deg, rgba(4, 4, 6, 0.9) 0%, rgba(4, 4, 6, 0.64) 34%, rgba(4, 4, 6, 0.16) 62%, rgba(4, 4, 6, 0.08) 100%),
+      linear-gradient(100deg, rgba(4, 4, 6, 0.8) 0%, rgba(4, 4, 6, 0.45) 40%, rgba(4, 4, 6, 0.1) 72%, rgba(4, 4, 6, 0.04) 100%);
+  }
 
   .home-meta { gap: 6px 16px; font-size: 0.64rem; }
 

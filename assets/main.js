@@ -45,7 +45,6 @@
   }
 
   var currentScene = null;
-  var currentTab = null;
 
   /* ── paths ──────────────────────────────────────────────────────────── */
 
@@ -282,8 +281,6 @@
       });
     }
 
-    currentTab = route.tab || null;
-
     var canonical = canonicalPath(route);
     try {
       if (options.push) {
@@ -508,9 +505,6 @@
   }
 
   function setupRouting() {
-    var start = routeFor(window.location.pathname);
-    if (!start) start = { scene: "home" };
-
     navigate(window.location.pathname, { replace: true, instant: true, animateTab: false });
 
     document.addEventListener("click", onLinkClick);

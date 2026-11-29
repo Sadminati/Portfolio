@@ -34,7 +34,7 @@ const CERTIFICATES = [
     date: "August 2026",
     image: "assets/certs/coursera-wordpress.webp",
     pdf: null,
-    verify: "https://www.coursera.org/account/accomplishments/records/RC6BCL1VETZ7",
+    verify: "https://www.coursera.org/account/accomplishments/verify/RC6BCL1VETZ7",
     tags: ["WordPress", "Web", "No-code"]
   }
 ];

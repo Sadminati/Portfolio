@@ -928,6 +928,42 @@ p { margin: 0; }
 
 .about-body::after { content: ""; display: block; clear: both; }
 
+/* On a laptop the machine has to sit inside the window it is shown in, so the
+   panel widens and the copy and facts share one row: a shorter, wider screen
+   with the whole keyboard base still above the fold. */
+@media (min-width: 1080px) {
+  .about-rig,
+  .window { max-width: 900px; }
+
+  .window-body { padding: clamp(20px, 2.8vh, 32px) clamp(24px, 2.6vw, 34px); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 0 clamp(24px, 3vw, 44px);
+    margin-top: clamp(14px, 2.2vh, 26px);
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .fact dd { overflow-wrap: anywhere; }
+
+  .fact { padding-block: 10px; }
+
+  .portrait { width: clamp(96px, 9vw, 124px); }
+
+  .about-body p:not(.lead) { font-size: 0.9rem; }
+
+  .project-note { margin-top: 16px; padding: 11px 14px; }
+}
+
+@media (max-height: 860px) and (min-width: 720px) {
+  .scene--about .scene-body { padding-bottom: 14px; }
+}
+
 @media (max-width: 620px) {
   .portrait { float: none; width: 96px; margin: 0 0 16px; }
 }

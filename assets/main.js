@@ -129,20 +129,13 @@
 
   function buildCard(cert, index) {
     var href = cert.pdf || cert.image || null;
-    var card = document.createElement(href ? "a" : "article");
+    // the card is never a link itself: a verification link has to sit inside it,
+    // and a link inside a link is invalid. The title carries a stretched link
+    // instead, so the whole card still opens the document.
+    var card = document.createElement("article");
     card.className = "paper paper--cert";
     card.style.setProperty("--tilt", (index % 2 ? 0.55 : -0.55) + "deg");
     card.style.setProperty("--i", String(index));
-
-    if (href) {
-      card.href = href;
-      card.target = "_blank";
-      card.rel = "noreferrer noopener";
-      card.setAttribute(
-        "aria-label",
-        "Open certificate: " + cert.title + (cert.pdf ? " (PDF)" : "")
-      );
-    }
 
     card.appendChild(buildThumb(cert));
 
@@ -156,7 +149,21 @@
     if (badge) kicker.appendChild(el("span", "cert-pdf", badge));
     body.appendChild(kicker);
 
-    body.appendChild(el("h3", "cert-title", cert.title));
+    if (href) {
+      var open = el("a", "cert-open", cert.title);
+      open.href = href;
+      open.target = "_blank";
+      open.rel = "noreferrer noopener";
+      open.setAttribute(
+        "aria-label",
+        "Open certificate: " + cert.title + (cert.pdf ? " (PDF)" : "")
+      );
+      var heading = el("h3", "cert-title");
+      heading.appendChild(open);
+      body.appendChild(heading);
+    } else {
+      body.appendChild(el("h3", "cert-title", cert.title));
+    }
 
     if (cert.tags && cert.tags.length) {
       var tags = el("div", "cert-tags");
@@ -164,6 +171,19 @@
         tags.appendChild(el("span", "tag", t));
       });
       body.appendChild(tags);
+    }
+
+    if (cert.verify) {
+      var verify = el("a", "cert-verify", "Verify \u2197");
+      verify.href = cert.verify;
+      verify.target = "_blank";
+      verify.rel = "noreferrer noopener";
+      verify.title = "Verify this certificate on " + (cert.issuer || "the issuer");
+      verify.setAttribute(
+        "aria-label",
+        "Verify " + cert.title + " on " + (cert.issuer || "the issuer") + " (opens in a new tab)"
+      );
+      body.appendChild(verify);
     }
 
     card.appendChild(body);

@@ -14,6 +14,7 @@
      date   : "2025", "March 2025" — anything you like
      image  : thumbnail path, or null (a paper mock is drawn instead)
      pdf    : path to the PDF, or null (the card then opens the image instead)
+     verify : the issuer's verification page, or null (no link is drawn)
      tags   : skills this certificate backs up — keep them short
    ========================================================================== */
 
@@ -24,6 +25,7 @@ const CERTIFICATES = [
     date: "July 2026",
     image: "assets/certs/udemy-python-basics.webp",
     pdf: null,
+    verify: "https://ude.my/UC-e2bf2910-b416-46cb-b2a5-5bed62d369cc",
     tags: ["Python", "Programming"]
   },
   {
@@ -32,6 +34,7 @@ const CERTIFICATES = [
     date: "August 2026",
     image: "assets/certs/coursera-wordpress.webp",
     pdf: null,
+    verify: "https://www.coursera.org/account/accomplishments/records/RC6BCL1VETZ7",
     tags: ["WordPress", "Web", "No-code"]
   }
 ];

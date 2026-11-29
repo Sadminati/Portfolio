@@ -30,6 +30,14 @@
     contact: "/contact"
   };
 
+  /* the order the sections sit in when you scroll through the site */
+  var SCENE_ORDER = ["home", "about", "qualifications", "academic", "contact"];
+
+  function sceneIndex(name) {
+    var i = SCENE_ORDER.indexOf(name);
+    return i < 0 ? 0 : i;
+  }
+
   var scenes = {};
   var sceneNodes = document.querySelectorAll(".scene");
   for (var s = 0; s < sceneNodes.length; s++) {
@@ -189,6 +197,10 @@
     var changed = currentScene !== next;
     var prev = currentScene;
 
+    // the direction tells the stylesheet which way the new section travels
+    var stage = document.getElementById("stage");
+    if (stage && changed) stage.setAttribute("data-dir", reduceMotion ? "none" : options.dir || "none");
+
     if (changed) {
       if (prev) {
         prev.classList.remove("is-active");
@@ -246,7 +258,14 @@
     var options = opts || {};
     var route = routeFor(path) || { scene: "home" };
 
-    showScene(route.scene, { keepFocus: options.instant });
+    var from = currentScene ? currentScene.getAttribute("data-scene") : null;
+    var dir = "none";
+    if (!options.instant && from) {
+      var step = sceneIndex(route.scene) - sceneIndex(from);
+      dir = step > 0 ? "down" : step < 0 ? "up" : "none";
+    }
+
+    showScene(route.scene, { keepFocus: options.instant, dir: dir });
 
     if (route.scene === "qualifications") {
       setTab(route.tab || "certificates", {
@@ -383,6 +402,11 @@
     if (!scene) return;
 
     clearQualTimers();
+
+    // a reader who has scrolled down watches the sequence from the top
+    var body = sceneBody(scene);
+    if (body) body.scrollTop = 0;
+
     var url = document.getElementById("urlText");
     var skip = document.getElementById("skipIntro");
     // the sequence runs on every arrival, unless the reader asked for less motion
@@ -459,14 +483,12 @@
       animateTab: sameScene && route.tab === "skills"
     });
 
-    if (sameScene && route.scene === "qualifications" && route.tab === "skills") {
-      // clicking the tab you are already on still shows the paper
-      revealSkills();
-    }
-
-    if (sameScene && route.scene === "qualifications" && route.tab !== "skills") {
-      // clicking Qualifications while already here sets the papers down again
-      playQualSequence();
+    if (sameScene && route.scene === "qualifications") {
+      if (route.tab === "skills") {
+        revealSkills(); // the tab you are already on still shows its paper
+      } else {
+        playQualSequence(); // choosing Qualifications again sets the papers down
+      }
     }
   }
 
@@ -902,6 +924,97 @@
     sync();
   }
 
+  /* ── scrolling from one section to the next ─────────────────────────── */
+
+  /* Every section keeps its own scroll. Once it sits at its edge, another
+     turn of the wheel or a swipe carries you to the next section, so the site
+     can be read straight down instead of only through the nav. */
+  function setupGlide() {
+    var stage = document.getElementById("stage");
+    if (!stage || reduceMotion) return;
+
+    var LOCK = 1100; // no second jump while the slide is still moving
+    var PUSH = 42;
+    var lockedUntil = 0;
+    var acc = 0;
+
+    function edgesOf(body) {
+      return {
+        top: body.scrollTop <= 2,
+        bottom: body.scrollTop + body.clientHeight >= body.scrollHeight - 2
+      };
+    }
+
+    function glide(delta) {
+      var name = currentScene ? currentScene.getAttribute("data-scene") : null;
+      if (!name) return;
+      var next = SCENE_ORDER[sceneIndex(name) + delta];
+      if (!next) return;
+      lockedUntil = Date.now() + LOCK;
+      acc = 0;
+      navigate(SCENE_PATHS[next], { push: true });
+    }
+
+    window.addEventListener(
+      "wheel",
+      function (event) {
+        if (event.ctrlKey || Date.now() < lockedUntil) return;
+        var body = sceneBody(currentScene);
+        if (!body) return;
+        var edges = edgesOf(body);
+
+        if (event.deltaY > 0) {
+          if (!edges.bottom) { acc = 0; return; }
+          acc += event.deltaY;
+          if (acc >= PUSH) glide(1);
+        } else if (event.deltaY < 0) {
+          if (!edges.top) { acc = 0; return; }
+          acc += event.deltaY;
+          if (acc <= -PUSH) glide(-1);
+        }
+      },
+      { passive: true }
+    );
+
+    var startX = 0;
+    var startY = 0;
+    var tracking = false;
+
+    stage.addEventListener(
+      "touchstart",
+      function (event) {
+        // never steal a swipe from the letter or a form field
+        tracking =
+          event.touches.length === 1 &&
+          !(event.target.closest && event.target.closest("input, textarea, [contenteditable], .editor"));
+        if (!tracking) return;
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    stage.addEventListener(
+      "touchend",
+      function (event) {
+        if (!tracking) return;
+        tracking = false;
+        if (Date.now() < lockedUntil) return;
+        var touch = event.changedTouches[0];
+        if (!touch) return;
+        var dx = startX - touch.clientX;
+        var dy = startY - touch.clientY;
+        if (Math.abs(dy) < 70 || Math.abs(dy) < Math.abs(dx) * 1.5) return;
+        var body = sceneBody(currentScene);
+        if (!body) return;
+        var edges = edgesOf(body);
+        if (dy > 0 && edges.bottom) glide(1);
+        if (dy < 0 && edges.top) glide(-1);
+      },
+      { passive: true }
+    );
+  }
+
   /* ── boot ───────────────────────────────────────────────────────────── */
 
   function boot() {
@@ -909,6 +1022,7 @@
     setupNavToggle();
     setupComposer();
     setupRouting();
+    setupGlide();
 
     var year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());

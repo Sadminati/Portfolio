@@ -151,6 +151,47 @@ p { margin: 0; }
 
 .js .scene.is-leaving { z-index: 1; opacity: 0; }
 
+/* ── moving between sections ──────────────────────────────────────────── */
+
+/* The scenes still cross-dissolve, but the arriving content now travels a
+   little and its photograph settles out of a slower push, so a step from one
+   section to the next reads as scrolling rather than a cut. The direction
+   comes from the stage: down for forward, up when you go back. */
+@keyframes scene-body-in-down {
+  from { opacity: 0; transform: translate3d(0, 30px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes scene-body-in-up {
+  from { opacity: 0; transform: translate3d(0, -30px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes scene-body-out-down {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate3d(0, -22px, 0); }
+}
+
+@keyframes scene-body-out-up {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate3d(0, 22px, 0); }
+}
+
+@keyframes scene-photo-settle {
+  from { transform: scale(1.05); }
+  to { transform: scale(1); }
+}
+
+.js .scene.is-active .scene-body { animation: scene-body-in-down 0.9s var(--ease) 0.12s both; }
+.js .scene.is-active .scene-bg { animation: scene-photo-settle 1.6s var(--ease) both; }
+.js .scene.is-leaving .scene-body { animation: scene-body-out-down 0.62s var(--ease) both; }
+
+.stage[data-dir="up"] .scene.is-active .scene-body { animation-name: scene-body-in-up; }
+.stage[data-dir="up"] .scene.is-leaving .scene-body { animation-name: scene-body-out-up; }
+
+/* a same-scene link (Skills under Qualifications) stays put */
+.stage[data-dir="none"] .scene.is-active .scene-body { animation: none; }
+
 /* ── photography, shared by every scene ───────────────────────────────── */
 
 .scene-bg {
@@ -682,6 +723,59 @@ p { margin: 0; }
 }
 
 .fact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── the portrait ─────────────────────────────────────────────────────── */
+
+/* the photograph is already a ringed circle on a grey card, so the crop keeps
+   exactly that circle and the copy wraps around it */
+.portrait {
+  float: left;
+  width: clamp(104px, 12vw, 142px);
+  margin: 3px clamp(18px, 2.2vw, 26px) 10px 0;
+  border-radius: 50%;
+  overflow: hidden;
+  shape-outside: circle(50%);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 32%;
+  filter: contrast(1.04) brightness(0.94);
+}
+
+.about-body::after { content: ""; display: block; clear: both; }
+
+@media (max-width: 620px) {
+  .portrait { float: none; width: 96px; margin: 0 0 16px; }
+}
+
+/* ── projects, still to come ──────────────────────────────────────────── */
+
+.project-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 24px 0 0;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-left: 2px solid rgba(207, 171, 132, 0.5);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 300;
+}
+
+.project-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
 
 /* ── QUALIFICATIONS ───────────────────────────────────────────────────── */
 

@@ -18,8 +18,8 @@ vercel.json                   rewrites /about, /skills, … to index.html
 404.html                      not-found page for paths that don't exist
 ```
 
-`assets/img/profile.png` and `profile.svg` are still in the folder but are no
-longer used anywhere — the portrait was removed from the homepage for now.
+`assets/img/profile.png` is the portrait in the About window; `profile.svg` is
+the placeholder that came with it and is not used anywhere.
 
 ## Imagery and credit
 
@@ -122,6 +122,11 @@ API; the same file opens the right scene when a path is visited directly.
 
 `/skills` is the Skills paper under Qualifications — a second paper that slides
 in beside the certificates. It is deliberately not a separate nav item.
+
+The sections also read as one scroll: a section keeps its own scroll, and once
+it sits at its end, another turn of the wheel or a swipe carries you into the
+next one (the same order as the nav), with the new section gliding into place.
+Reduced-motion readers get the sections without the movement.
 
 On Vercel, `vercel.json` rewrites those paths to `index.html`, so a direct visit
 or a refresh on `/about` just works. `/hobbies` still rewrites too and lands on

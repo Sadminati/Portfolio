@@ -208,7 +208,11 @@
         prev.setAttribute("aria-hidden", "true");
         try { prev.inert = true; } catch (err) { /* older engines */ }
         (function (node) {
-          window.setTimeout(function () { node.classList.remove("is-leaving"); }, 780);
+          window.setTimeout(function () {
+            // came back before the fade finished: leave its lighting alone
+            if (node.classList.contains("is-active")) return;
+            node.classList.remove("is-leaving", "is-lit");
+          }, 780);
         })(prev);
         var pb = sceneBody(prev);
         if (pb) pb.scrollTop = 0;
@@ -224,7 +228,12 @@
 
       currentScene = next;
 
-      if (name === "home") playHomeIntro();
+      // the homepage runs its own eclipse intro; every other scene is lit here
+      if (name === "home") {
+        playHomeIntro();
+      } else {
+        next.classList.add("is-lit");
+      }
       if (name === "qualifications") playQualSequence();
 
       var heading = next.querySelector("h1, h2");

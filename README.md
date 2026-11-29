@@ -35,7 +35,7 @@ has a job:
 
 | File | Scene | What it shows |
 |---|---|---|
-| `scene-about.jpg` | About me | laptop lid glow on a dark desk, behind the window |
+| `scene-about.jpg` | About me | an empty walnut desk — deliberately no laptop, because the 3D machine is built in CSS and opens on it |
 | `scene-qualifications.jpg` | Qualifications | desk from above, the surface the papers land on |
 | `scene-academic.jpg` | Academic | tablet and pen on a maths notebook |
 | `scene-contact.jpg` | Contact | quill in a brass inkwell and a wax-sealed envelope on the right, bare shadowed wood on the left under the copy |

@@ -792,11 +792,13 @@ p { margin: 0; }
   will-change: transform;
 }
 
-/* open: settle flat, then breathe a hair — a display that is switched on */
+/* open: settle flat and stay flat. The screen is inside a perspective rig, and
+   a transform left on it keeps the panel on a tilted compositor layer, which
+   puts the copy's links just outside their own hit area — so the open state is
+   the identity transform, and nothing animates the screen after it lands. */
 .js .scene--about.is-lit .window {
   opacity: 1;
-  transform: translateY(0) rotateX(0deg) scale(1);
-  animation: screen-hover 8s ease-in-out 3s infinite;
+  transform: none;
 }
 
 /* the lid's edge, catching the light */
@@ -846,11 +848,6 @@ p { margin: 0; }
   0% { opacity: 0; transform: translateX(-55%); }
   18% { opacity: 1; }
   100% { opacity: 0; transform: translateX(55%); }
-}
-
-@keyframes screen-hover {
-  0%, 100% { transform: translateY(0) rotateX(0deg); }
-  50% { transform: translateY(-4px) rotateX(0.35deg); }
 }
 
 /* the panel's light on the desk in front of it */
@@ -1851,7 +1848,7 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
   font-family: var(--serif);
   font-size: 1.15rem;
   letter-spacing: 0.32em;
-  color: rgba(30, 25, 19, 0.45);
+  color: rgba(30, 25, 19, 0.7);
 }
 
 .letter-rule { height: 1px; background: rgba(30, 25, 19, 0.12); }
@@ -1861,7 +1858,7 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
   font-family: var(--serif);
   font-style: italic;
   font-size: 0.95rem;
-  color: rgba(30, 25, 19, 0.36);
+  color: rgba(30, 25, 19, 0.66);
 }
 
 .letter-close {

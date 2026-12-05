@@ -545,6 +545,8 @@
     function setOpen(open) {
       header.classList.toggle("is-nav-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      // stops the section behind the menu from scrolling under it
+      document.documentElement.classList.toggle("nav-open", open);
     }
 
     toggle.addEventListener("click", function () {
@@ -562,7 +564,11 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      if (!header.classList.contains("is-nav-open")) return;
+      setOpen(false);
+      // the button that opened it gets the focus back
+      toggle.focus();
     });
 
     window.addEventListener("resize", function () {

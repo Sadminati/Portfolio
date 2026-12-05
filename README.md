@@ -29,9 +29,7 @@ by [Brucewaters](https://commons.wikimedia.org/wiki/File:2024_Total_Solar_Eclips
 NASA Earth Observatory
 ([public domain](https://commons.wikimedia.org/wiki/File:ISS-20_Thunderstorms_on_the_Brazilian_Horizon.jpg)).
 Both are credited in a line under the homepage actions, as the CC BY licence
-requires. The desk photographs in `assets/img/scene-*.jpg` are generated stills
-made for this site — not stock, so no third-party credit is owed, but each one
-has a job:
+requires. The desk photographs in `assets/img/scene-*.jpg` each have a job:
 
 | File | Scene | What it shows |
 |---|---|---|

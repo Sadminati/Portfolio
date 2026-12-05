@@ -2134,11 +2134,14 @@ a.teaser-card:hover .teaser-link { border-bottom-color: currentColor; }
 
   .home-inner { max-width: 34rem; }
 
-  /* the copy owns the top of a phone frame, so the corona sits in the empty
-     desk below it — clear enough to read as an eclipse, never under the type */
-  /* position comes from the 760px block below; only the extras live here */
+  /* the copy owns the top of a short frame, so the corona sits in the empty
+     desk below it — clear enough to read as an eclipse, never under the type.
+     The phone block further down only resizes it. */
   .bg-eclipse {
     top: auto;
+    right: -16%;
+    bottom: -4%;
+    width: min(90vw, 660px);
     translate: 0 0;
     opacity: 0.92;
     filter: contrast(1.12) brightness(1.04) saturate(0.9);

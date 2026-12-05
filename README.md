@@ -41,6 +41,17 @@ requires. The desk photographs in `assets/img/scene-*.jpg` each have a job:
 If one is ever swapped out, keep the file name and this table in step — the
 scenes reference these paths directly.
 
+### How the visuals were made
+
+The code, the writing and the rest of the visual assets on this site are my own
+work — Mohammad Tahmeed Ryan. There are two honest exceptions: the background
+photographs in the **Contact** scene (`scene-contact.jpg`) and the **Academic**
+scene (`scene-academic.jpg`) were made with AI image generation, then cropped and
+toned to fit the scenes. No other image here is AI-generated: the homepage
+photographs are the credited NASA and CC BY originals above, the About me and
+Qualifications desk photographs are photographic, and the laptop, papers and
+letter are drawn in CSS.
+
 Every section is its own full-screen **scene** built on a photograph: the
 homepage sits on the eclipse and the Earth's limb, About me opens a window over
 a laptop on a dark desk, Qualifications types its own address before the

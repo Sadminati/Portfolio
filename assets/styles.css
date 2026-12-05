@@ -885,6 +885,9 @@ p { margin: 0; }
 }
 
 .about-body a {
+  /* a link split over two lines has a hit area that skips the words it holds,
+     so each one stays whole */
+  white-space: nowrap;
   border-bottom: 1px solid rgba(246, 241, 233, 0.26);
   transition: color 0.25s ease, border-color 0.25s ease;
 }

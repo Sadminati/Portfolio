@@ -164,8 +164,11 @@ The business address `tahmeedryan@gravityking.info` is used in the contact
 scene, the About facts and the footer. The blank page on the desk *is* the form:
 **Email me** turns it over and the message composer appears on the paper, with
 Cancel, Send and a discard confirmation. Sending opens Gmail compose with the
-address and message already filled in; the plain-text links stay `mailto:` so
-the address can still be copied. There is no GitHub link on the page.
+address and message already filled in. The printed address itself — in the About
+facts, the contact scene and the footer — is a Gmail compose link that opens with
+the address already in **To:**. Only the address inside the "Ready to send" panel
+stays `mailto:`, as a fallback for copying after a message has been written.
+There is no GitHub link on the page.
 
 ## Demo video inbox
 

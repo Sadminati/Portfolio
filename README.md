@@ -194,13 +194,16 @@ then open <http://127.0.0.1:4173>.
 Every later `git push` to `main` becomes a production deployment automatically;
 older deployments can be promoted again from **Deployments** as a rollback.
 
-## Custom domain (gravityking.info)
+## Custom domain (tahmeedryan.info)
 
-1. Project → **Settings → Domains** → add `gravityking.info`, and accept
-   `www.gravityking.info` when Vercel offers the redirect.
+The site lives permanently on **tahmeedryan.info**. The old gravityking.info
+address is no longer attached to the Vercel project and does not serve the site.
+
+1. Project → **Settings → Domains** → add `tahmeedryan.info`, and accept
+   `www.tahmeedryan.info` when Vercel offers the redirect.
 2. The domain row shows **Invalid Configuration** and the exact DNS records to
    create — use those values, they are per-project.
-3. Hostinger → **Domains → gravityking.info → DNS Zone Editor**: delete the
+3. In the registrar's **DNS Zone Editor** for `tahmeedryan.info`, delete the
    parking `A`/`CNAME` records on `@` and `www`, then add:
 
 | Type  | Name  | Value                                        | TTL  |
@@ -208,18 +211,18 @@ older deployments can be promoted again from **Deployments** as a rollback.
 | A     | `@`   | the A value shown in Vercel (often `76.76.21.21`)            | 3600 |
 | CNAME | `www` | the CNAME target shown in Vercel (often `cname.vercel-dns.com`) | 3600 |
 
-Keep Hostinger's nameservers and leave every `MX` / `TXT` record alone — those
-carry `tahmeedryan@gravityking.info` email. Remove any `AAAA` records on `@`.
+Keep the registrar's nameservers and leave every `MX` / `TXT` record alone — those
+carry the mail for the domain. Remove any `AAAA` records on `@`.
 
 4. Back in Vercel the status becomes **Valid Configuration** and HTTPS is issued
    automatically (minutes, occasionally an hour).
-5. Set `gravityking.info` as the **Primary Domain** so `www` redirects to it.
+5. Set `tahmeedryan.info` as the **Primary Domain** so `www` redirects to it.
 
 Verify from a terminal:
 
 ```bash
-nslookup gravityking.info 8.8.8.8
-nslookup www.gravityking.info 8.8.8.8
+nslookup tahmeedryan.info 8.8.8.8
+nslookup www.tahmeedryan.info 8.8.8.8
 ```
 
 ## Updating the live site

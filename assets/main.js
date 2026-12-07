@@ -373,7 +373,7 @@
 
   /* ── qualifications: type the address, close, lay the papers down ───── */
 
-  var QUAL_URL = "gravityking.info/qualifications";
+  var QUAL_URL = "tahmeedryan.info/qualifications";
   var qualTimers = [];
   var qualTyping = null;
 

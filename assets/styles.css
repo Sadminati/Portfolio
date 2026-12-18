@@ -935,8 +935,8 @@ p { margin: 0; }
 
 /* ── the portrait ─────────────────────────────────────────────────────── */
 
-/* the photograph is already a ringed circle on a grey card, so the crop keeps
-   exactly that circle and the copy wraps around it */
+/* the portrait is cropped square and clipped to a circle, and the copy wraps
+   around it */
 .portrait {
   float: left;
   width: clamp(104px, 12vw, 142px);

@@ -998,7 +998,7 @@ p { margin: 0; }
   .portrait { float: none; width: 96px; margin: 0 0 16px; }
 }
 
-/* ── projects, still to come ──────────────────────────────────────────── */
+/* ── projects ─────────────────────────────────────────────────────────── */
 
 .project-note {
   display: flex;
@@ -1020,6 +1020,32 @@ p { margin: 0; }
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink);
+}
+
+.project-item {
+  margin: 0;
+}
+
+.project-link {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.project-role {
+  flex-basis: 100%;
+  margin: 1px 0 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 /* ── QUALIFICATIONS ───────────────────────────────────────────────────── */
